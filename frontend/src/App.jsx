@@ -1,6 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import SignIn from "./screens/signin/SignIn";
 import ReceptionHome from "./screens/reception/home/ReceptionHome";
+import FindPatient from "./screens/reception/patients/FindPatient";
+import NewPatient from "./screens/reception/new-patient/NewPatient";
 import NotBuiltYet from "./screens/NotBuiltYet";
 
 function App() {
@@ -10,6 +12,8 @@ function App() {
         <Route path="/" element={<Navigate to="/sign-in" replace />} />
         <Route path="/sign-in" element={<SignIn />} />
         <Route path="/reception" element={<ReceptionHome />} />
+        <Route path="/patients" element={<FindPatient />} />
+        <Route path="/patients/new" element={<NewPatient />} />
 
         <Route path="*" element={<NotBuiltYet />} />
       </Routes>
