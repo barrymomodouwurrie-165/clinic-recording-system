@@ -1,0 +1,68 @@
+import { Link } from "react-router-dom";
+import Icon from "../Icon";
+import ClinicLogo from "../ClinicLogo";
+import { menus, roles } from "../../config/menus";
+
+export default function Sidebar({ role, active, user, badges = {} }) {
+  const roleInfo = roles[role];
+
+  return (
+    <nav
+      aria-label="Main"
+      className="flex h-full flex-col gap-6 bg-menu px-3.5 py-5 text-menu-text lg:min-h-screen"
+    >
+      <div className="px-2">
+        <ClinicLogo />
+      </div>
+
+      <div className={`rounded-xl px-3.5 py-3 ${roleInfo.color}`}>
+        <div className="text-xs font-bold uppercase tracking-widest text-[#cfe0db]">
+          {roleInfo.title}
+        </div>
+        <div className="mt-0.5 text-[17px] font-bold text-white">{user}</div>
+      </div>
+
+      <ul className="flex flex-col gap-1.5">
+        {menus[role].map((item) => {
+          const isActive = item.id === active;
+          const badge = badges[item.id];
+          return (
+            <li key={item.id}>
+              <Link
+                to={item.to}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex min-h-[54px] items-center gap-3.5 rounded-xl px-3.5 text-[17px] no-underline ${
+                  isActive
+                    ? "bg-white font-bold text-menu"
+                    : "font-medium text-menu-text hover:bg-white/10"
+                }`}
+              >
+                <Icon name={item.icon} />
+                <span className="flex-1">{item.label}</span>
+                {badge > 0 && (
+                  <span className="flex h-[26px] min-w-[26px] items-center justify-center rounded-full bg-badge px-1.5 text-sm font-bold text-white">
+                    {badge}
+                  </span>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-auto flex flex-col gap-2.5">
+        <div className="flex items-center gap-2 px-3 text-[13px] text-[#b9d0ca]">
+          <span className="size-[9px] shrink-0 rounded-full bg-[#4ade80]" />
+          Everything is saved
+        </div>
+        <Link
+          to="/sign-in"
+          className="flex min-h-[50px] items-center gap-3 rounded-xl border border-menu-border px-3.5 text-base font-semibold text-menu-text no-underline hover:bg-white/10"
+        >
+          <Icon name="signOut" size={20} />
+          Sign out
+        </Link>
+      </div>
+    </nav>
+  );
+}

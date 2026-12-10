@@ -1,2 +1,43 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-ink: #14201d;
+  --color-muted: #55635f;
+  --color-page: #f4f7f6;
+  --color-line: #c6d2ce;
+  --color-line-soft: #dde5e2;
+
+  --color-menu: #0f2b26;
+  --color-menu-text: #d6e6e1;
+  --color-menu-border: #2d5249;
+
+  --color-teal: #0e6b5c;
+  --color-teal-dark: #0b5246;
+  --color-teal-soft: #d9eee9;
+
+  --color-role-reception: #1f6f60;
+  --color-role-doctor: #2c4f86;
+  --color-role-admin: #5b3f86;
+
+  --color-doctor: #2c4f86;
+  --color-doctor-dark: #1e3a66;
+  --color-doctor-soft: #dce6f5;
+
+  --color-amber: #9a4a06;
+  --color-amber-dark: #6b3504;
+  --color-amber-soft: #fbebd7;
+  --color-badge: #c2410c;
+
+  --color-owed: #b42318;
+
+  --color-grey-soft: #e9efed;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+}

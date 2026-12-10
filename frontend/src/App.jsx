@@ -1,16 +1,19 @@
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import SignIn from "./screens/signin/SignIn";
+import ReceptionHome from "./screens/reception/home/ReceptionHome";
+import NotBuiltYet from "./screens/NotBuiltYet";
+
 function App() {
   return (
-    <div>
-      <h1 className="text-red-600">Hello World</h1>
-      <button className="btn btn-neutral">Neutral</button>
-      <button className="btn btn-primary">Primary</button>
-      <button className="btn btn-secondary">Secondary</button>
-      <button className="btn btn-accent">Accent</button>
-      <button className="btn btn-info">Info</button>
-      <button className="btn btn-success">Success</button>
-      <button className="btn btn-warning">Warning</button>
-      <button className="btn btn-error">Error</button>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/sign-in" replace />} />
+        <Route path="/sign-in" element={<SignIn />} />
+        <Route path="/reception" element={<ReceptionHome />} />
+
+        <Route path="*" element={<NotBuiltYet />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
