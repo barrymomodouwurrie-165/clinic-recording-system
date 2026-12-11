@@ -4,6 +4,7 @@ import AppLayout from "../../../components/layout/AppLayout";
 import SearchBox from "./SearchBox";
 import PatientResultCard from "./PatientResultCard";
 import { allPatients, receptionUser, waitingCount } from "../../../data/sampleData";
+import { parseDate } from "../../../utils/dates";
 
 function matches(patient, search) {
   const text = search.trim().toLowerCase();
@@ -13,13 +14,8 @@ function matches(patient, search) {
   return digits.length > 0 && patient.phone.replace(/\D/g, "").includes(digits);
 }
 
-function dateValue(ddmmyyyy) {
-  const [day, month, year] = ddmmyyyy.split("/");
-  return Number(year + month + day);
-}
-
 const recentPatients = [...allPatients]
-  .sort((a, b) => dateValue(b.lastVisit) - dateValue(a.lastVisit))
+  .sort((a, b) => parseDate(b.lastVisit) - parseDate(a.lastVisit))
   .slice(0, 6);
 
 export default function FindPatient() {
