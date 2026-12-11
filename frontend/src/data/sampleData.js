@@ -195,7 +195,7 @@ export const todayPayments = [
   { id: 1, time: "8:40am", patient: "Kaddy Bah", exams: "Umbilical Artery Doppler", method: "Wave", reference: "WV-30117", amount: 1200, consultation: 0, takenBy: "Amie" },
   { id: 2, time: "9:15am", patient: "Ndey Sarr", exams: "ABD Pelvic Scan", method: "Cash", reference: "", amount: 1300, consultation: 300, takenBy: "Amie" },
   { id: 3, time: "10:05am", patient: "Aji Touray", exams: "ABD Pelvic Scan", method: "Cash", reference: "", amount: 1000, consultation: 0, takenBy: "Amie" },
-  { id: 4, time: "11:20am", patient: "Fanta Darboe", exams: "ABD Pelvic Scan", method: "Wave", reference: "WV-30482", amount: 1300, consultation: 300, takenBy: "Amie" },
+  { id: 4, time: "11:20am", patient: "Fanta Darboe", exams: "ABD Pelvic Scan", method: "Wave", reference: "WV-30482", amount: 1300, consultation: 300, takenBy: "Amie", newPatient: true },
   { id: 5, time: "12:10pm", patient: "Jainaba Camara", exams: "Thyroid Scan", method: "Bank", reference: "BK-7781", amount: 1500, consultation: 0, takenBy: "Amie" },
-  { id: 6, time: "12:45pm", patient: "Rohey Ceesay", exams: "ABD Pelvic Scan", method: "Cash", reference: "", amount: 1300, consultation: 300, takenBy: "Amie" },
+  { id: 6, time: "12:45pm", patient: "Rohey Ceesay", exams: "ABD Pelvic Scan", method: "Cash", reference: "", amount: 1300, consultation: 300, takenBy: "Amie", newPatient: true },
 ];

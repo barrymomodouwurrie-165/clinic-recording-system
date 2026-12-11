@@ -15,6 +15,7 @@ import MyPatients from "./screens/doctor/my-patients/MyPatients";
 import PatientHistory from "./screens/doctor/history/PatientHistory";
 import ScanReport from "./screens/doctor/report/ScanReport";
 import AdminExpenses from "./screens/admin/expenses/AdminExpenses";
+import Reports from "./screens/admin/reports/Reports";
 import NotBuiltYet from "./screens/NotBuiltYet";
 
 const frontDesk = ["reception"];
@@ -44,6 +45,7 @@ function App() {
             <Route path="/appointments" element={only(frontDesk, <Appointments />)} />
             <Route path="/doctor" element={only(["doctor"], <MyPatients />)} />
             <Route path="/expenses" element={only(["admin"], <AdminExpenses />)} />
+            <Route path="/reports" element={only(["admin"], <Reports />)} />
             <Route path="/reception/expenses" element={only(frontDesk, <ReceptionExpenses />)} />
 
             <Route path="*" element={only(everyone, <NotBuiltYet />)} />

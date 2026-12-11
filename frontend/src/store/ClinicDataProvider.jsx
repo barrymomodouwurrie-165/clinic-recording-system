@@ -14,6 +14,7 @@ import {
 import { currentTime } from "../utils/dates";
 import { formatDalasi } from "../utils/money";
 import { defaultPrice } from "../data/exams";
+import { historyExpenses, historyPayments } from "../data/sampleHistory";
 
 let lastId = Date.now();
 function newId() {
@@ -32,7 +33,8 @@ const startingVisits = todayPatients
     reportDone: p.stage === "pay",
   }));
 
-const startingPayments = todayPayments.map((p) => ({ ...p, date: todayDate }));
+const startingPayments = [...historyPayments(todayDate), ...todayPayments.map((p) => ({ ...p, date: todayDate }))];
+const startingExpenses = [...historyExpenses(todayDate, 50), ...recentExpenses];
 
 export default function ClinicDataProvider({ children }) {
   const { user } = useSession();
@@ -42,7 +44,7 @@ export default function ClinicDataProvider({ children }) {
   const [visits, setVisits] = useState(startingVisits);
   const [bookings, setBookings] = useState(appointments);
   const [payments, setPayments] = useState(startingPayments);
-  const [expenses, setExpenses] = useState(recentExpenses);
+  const [expenses, setExpenses] = useState(startingExpenses);
   const [activity, setActivity] = useState([]);
   const [closedDays, setClosedDays] = useState([]);
   const [lastFinished, setLastFinished] = useState(lastFinishedPatient);
@@ -70,6 +72,7 @@ export default function ClinicDataProvider({ children }) {
       pregnancy: null,
       timeline: [],
       vitals: [],
+      registeredOn: todayDate,
       ...details,
     };
     setPatients((list) => [...list, patient]);
@@ -163,6 +166,7 @@ export default function ClinicDataProvider({ children }) {
         amount,
         consultation,
         takenBy: who,
+        newPatient: patient.registeredOn === todayDate,
       },
     ]);
     changePatient(patientId, (p) => ({
