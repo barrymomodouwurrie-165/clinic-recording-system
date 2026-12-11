@@ -17,6 +17,7 @@ import ScanReport from "./screens/doctor/report/ScanReport";
 import AdminExpenses from "./screens/admin/expenses/AdminExpenses";
 import Reports from "./screens/admin/reports/Reports";
 import Settings from "./screens/admin/settings/Settings";
+import ImportExcel from "./screens/admin/import/ImportExcel";
 import NotBuiltYet from "./screens/NotBuiltYet";
 
 const frontDesk = ["reception"];
@@ -48,6 +49,7 @@ function App() {
             <Route path="/expenses" element={only(["admin"], <AdminExpenses />)} />
             <Route path="/reports" element={only(["admin"], <Reports />)} />
             <Route path="/settings" element={only(["admin"], <Settings />)} />
+            <Route path="/import" element={only(["admin"], <ImportExcel />)} />
             <Route path="/reception/expenses" element={only(frontDesk, <ReceptionExpenses />)} />
 
             <Route path="*" element={only(everyone, <NotBuiltYet />)} />

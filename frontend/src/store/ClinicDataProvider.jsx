@@ -11,11 +11,12 @@ import {
   todayPatients,
   todayPayments,
 } from "../data/sampleData";
-import { currentTime } from "../utils/dates";
+import { currentTime, parseDate } from "../utils/dates";
 import { formatDalasi } from "../utils/money";
 import { CONSULTATION_FEE, exams as startingExams } from "../data/exams";
 import { expenseCategories } from "../data/expenseCategories";
 import { historyExpenses, historyPayments } from "../data/sampleHistory";
+import { findExisting } from "../screens/admin/import/importRules";
 
 let lastId = Date.now();
 function newId() {
@@ -246,6 +247,73 @@ export default function ClinicDataProvider({ children }) {
     logActivity("Removed an expense category", { name }, null);
   }
 
+  function importRecords(records, fileName) {
+    const list = [...patients];
+    const newPayments = [];
+    let highest = Math.max(0, ...list.map((p) => Number(p.clinicNo.slice(4))));
+    const later = (a, b) => (!a ? b : !b ? a : parseDate(a) > parseDate(b) ? a : b);
+    const sorted = [...records].sort((a, b) => parseDate(a.date) - parseDate(b.date));
+    sorted.forEach((r) => {
+      let patient = findExisting(list, r);
+      const isNew = !patient;
+      if (isNew) {
+        highest += 1;
+        patient = {
+          id: newId(),
+          clinicNo: `IMI-${String(highest).padStart(4, "0")}`,
+          name: r.name,
+          phone: r.phone,
+          sex: r.sex,
+          age: r.age,
+          area: r.area,
+          nationality: "",
+          escort: "",
+          lastVisit: "",
+          balance: 0,
+          notes: "",
+          pregnancy: null,
+          timeline: [],
+          vitals: [],
+          registeredOn: r.date,
+        };
+        list.push(patient);
+      }
+      const items = [];
+      if (r.exam) items.push({ date: r.date, type: "visit", title: r.exam, detail: r.referredBy ? `Referred by ${r.referredBy}` : "" });
+      if (r.amount) items.push({ date: r.date, type: "payment", title: `Paid ${formatDalasi(r.amount)}`, detail: r.method });
+      const updated = {
+        ...patient,
+        phone: patient.phone || r.phone,
+        sex: patient.sex || r.sex,
+        age: patient.age || r.age,
+        area: patient.area || r.area,
+        lastVisit: later(patient.lastVisit, r.date),
+        timeline: [...items, ...patient.timeline].sort((a, b) => parseDate(b.date) - parseDate(a.date)),
+      };
+      list[list.findIndex((p) => p.id === patient.id)] = updated;
+      if (r.amount) {
+        newPayments.push({
+          id: newId(),
+          date: r.date,
+          time: "",
+          patientId: patient.id,
+          patient: patient.name,
+          exams: r.exam || "Old record",
+          method: r.method,
+          reference: "",
+          amount: r.amount,
+          consultation: 0,
+          takenBy: "Imported",
+          newPatient: isNew,
+        });
+      }
+    });
+    setPatients(list);
+    setPayments((current) => [...newPayments, ...current]);
+    logActivity("Imported an Excel file", null, { file: fileName, rows: records.length });
+    return { patients: list.length - patients.length, payments: newPayments.length };
+  }
+
   function backupData() {
     return { patients, visits, bookings, payments, expenses, activity, closedDays, examList, consultationFee, categories };
   }
@@ -268,6 +336,7 @@ export default function ClinicDataProvider({ children }) {
   }
 
   const value = {
+    importRecords,
     examList,
     consultationFee,
     categories,
