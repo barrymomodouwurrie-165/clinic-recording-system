@@ -4,7 +4,7 @@ import PaymentCard from "./PaymentCard";
 import PaymentSaved from "./PaymentSaved";
 import { CONSULTATION_FEE, defaultPrice } from "../../../data/exams";
 
-export default function PaymentContent({ patient, todayExams, onRecord }) {
+export default function PaymentContent({ patient, todayExams, referredBy = "", onRecord }) {
   const [startingExams] = useState(() => todayExams.map((name) => ({ name, price: defaultPrice(name) })));
   const [startingBalance] = useState(patient.balance);
   const startingTotal = startingExams.reduce((sum, e) => sum + (e.price || 0), 0);
@@ -12,7 +12,7 @@ export default function PaymentContent({ patient, todayExams, onRecord }) {
   const hasExams = startingExams.length > 0;
 
   const [exams, setExams] = useState(startingExams);
-  const [referred, setReferred] = useState("");
+  const [referred, setReferred] = useState(referredBy && todayExams.length > 0 ? "Yes" : "");
   const [payment, setPayment] = useState({ method: "", reference: "", received: "" });
   const [triedToSave, setTriedToSave] = useState(false);
   const [saved, setSaved] = useState(null);
@@ -74,6 +74,7 @@ export default function PaymentContent({ patient, todayExams, onRecord }) {
           onPriceChange={changePrice}
           showErrors={triedToSave}
           referredError={errors.referred}
+          referredBy={hasExams ? referredBy : ""}
         />
       </div>
       <div className="min-w-0 flex-[2_1_320px]">

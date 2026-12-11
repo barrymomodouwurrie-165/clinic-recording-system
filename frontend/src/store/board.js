@@ -22,6 +22,7 @@ export function buildBoard(patients, visits, bookings, today) {
     stage: v.stage,
     reportDone: v.reportDone,
     walkIn: Boolean(v.walkIn),
+    report: v.report || null,
     due: balanceOf(v.patientId),
   }));
 

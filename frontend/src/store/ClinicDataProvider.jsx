@@ -101,6 +101,43 @@ export default function ClinicDataProvider({ children }) {
     setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, exams, label: "" } : v)));
   }
 
+  function saveReport(patientId, report) {
+    setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, report } : v)));
+  }
+
+  function finishReport(patientId) {
+    const visit = visits.find((v) => v.patientId === patientId);
+    if (!visit || visit.exams.length === 0 || visit.reportDone) return;
+    const report = visit.report || { measurements: {}, about: {}, exams: {} };
+    const m = report.measurements || {};
+    const number = (value) => (value === "" || value == null ? null : Number(value));
+    const reading = {
+      date: todayDate,
+      systolic: number(m.systolic),
+      diastolic: number(m.diastolic),
+      weight: number(m.weight),
+      height: number(m.height),
+      pulse: number(m.pulse),
+    };
+    const hasReading = ["systolic", "diastolic", "weight", "height", "pulse"].some((k) => reading[k] !== null);
+    const reportItems = visit.exams.map((name) => ({
+      date: todayDate,
+      type: "report",
+      title: `${name} report`,
+      detail: report.exams?.[name]?.conclusion || "",
+    }));
+    const lmp = report.about?.lmp || "";
+
+    setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, reportDone: true } : v)));
+    changePatient(patientId, (p) => ({
+      ...p,
+      vitals: hasReading ? [...(p.vitals || []).filter((r) => r.date !== todayDate), reading] : p.vitals || [],
+      pregnancy: lmp ? { gravida: 0, para: 0, ...(p.pregnancy || {}), lmp } : p.pregnancy,
+      timeline: [...reportItems, ...p.timeline],
+    }));
+    if (visit.stage === "doctor") finishVisit(patientId);
+  }
+
   function finishVisit(patientId) {
     const visit = visits.find((v) => v.patientId === patientId && v.stage === "doctor");
     if (!visit || visit.exams.length === 0) return;
@@ -194,6 +231,8 @@ export default function ClinicDataProvider({ children }) {
     sendToDoctor,
     finishVisit,
     setVisitExams,
+    saveReport,
+    finishReport,
     recordPayment,
     bookAppointment,
     moveBooking,

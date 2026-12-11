@@ -23,6 +23,7 @@ export default function TakePayment() {
             key={patient.id}
             patient={patient}
             todayExams={visit && visit.exams ? visit.exams : []}
+            referredBy={visit?.report?.about?.referredBy?.trim() || ""}
             onRecord={(payment) => recordPayment(patient.id, payment)}
           />
         </>

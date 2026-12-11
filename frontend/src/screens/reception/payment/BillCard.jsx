@@ -14,6 +14,7 @@ export default function BillCard({
   onPriceChange,
   showErrors,
   referredError,
+  referredBy,
 }) {
   return (
     <Card title="What they are paying for">
@@ -25,6 +26,11 @@ export default function BillCard({
             value={referred}
             onChange={onReferredChange}
           />
+          {referredBy && (
+            <div className="text-[15px] font-semibold text-doctor-dark">
+              From the doctor's report: referred by {referredBy}
+            </div>
+          )}
           {referredError && <div className="text-[15px] font-semibold text-owed">{referredError}</div>}
         </div>
       )}
