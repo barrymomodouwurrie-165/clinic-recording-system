@@ -3,14 +3,9 @@ import Card from "../../../components/Card";
 import ExpenseItem from "./ExpenseItem";
 import { formatDalasi } from "../../../utils/money";
 import { dayName, parseDate } from "../../../utils/dates";
-import { earliestReceptionDate } from "./expenseRules";
+import { earliestReceptionDate, groupByDate } from "./expenseRules";
 
 const RECENT_DAYS = 2;
-
-function groupByDate(expenses) {
-  const dates = [...new Set(expenses.map((e) => e.date))].sort((a, b) => parseDate(b) - parseDate(a));
-  return dates.map((date) => ({ date, items: expenses.filter((e) => e.date === date) }));
-}
 
 export default function RecentExpensesList({ expenses, today, editingId, onEdit, onDelete }) {
   const [showAll, setShowAll] = useState(false);

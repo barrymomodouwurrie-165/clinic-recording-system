@@ -6,7 +6,7 @@ import PatientCard from "./PatientCard";
 const bigButton =
   "flex min-h-[52px] cursor-pointer items-center justify-center rounded-xl bg-teal px-3.5 text-base font-bold text-white no-underline hover:bg-teal-dark";
 
-export default function PatientBoard({ coming, waiting, withDoctor, readyToPay, onCheckIn }) {
+export default function PatientBoard({ coming, waiting, withDoctor, readyToPay, onCheckIn, readOnly = false }) {
   return (
     <section aria-label="Today's patients" className="flex flex-col gap-3">
       <h2 className="m-0 text-[22px] font-bold">Today's patients</h2>
@@ -15,9 +15,11 @@ export default function PatientBoard({ coming, waiting, withDoctor, readyToPay, 
         <BoardColumn number={1} title="Coming later" tone="grey">
           {coming.map((p) => (
             <PatientCard key={p.id} name={p.name} right={p.time} exam={p.exam}>
-              <button type="button" className={bigButton} onClick={() => onCheckIn(p.id)}>
-                Arrived — check in
-              </button>
+              {!readOnly && (
+                <button type="button" className={bigButton} onClick={() => onCheckIn(p.id)}>
+                  Arrived — check in
+                </button>
+              )}
             </PatientCard>
           ))}
         </BoardColumn>
@@ -50,9 +52,11 @@ export default function PatientBoard({ coming, waiting, withDoctor, readyToPay, 
         <BoardColumn number={4} title="Ready to pay" tone="teal">
           {readyToPay.map((p) => (
             <PatientCard key={p.id} name={p.name} right={p.due > 0 ? formatDalasi(p.due) : ""} rightClass="text-owed" exam={p.exam}>
-              <Link to={`/payment/${p.id}`} className={bigButton}>
-                Take payment
-              </Link>
+              {!readOnly && (
+                <Link to={`/payment/${p.id}`} className={bigButton}>
+                  Take payment
+                </Link>
+              )}
             </PatientCard>
           ))}
         </BoardColumn>

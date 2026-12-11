@@ -18,6 +18,7 @@ export default function ReceptionHome() {
   const withDoctor = inStage("doctor");
   const readyToPay = inStage("pay");
 
+  const isAdmin = user.role === "admin";
   const nextPatient = waiting[0];
   const doctorIsFree = withDoctor.length === 0;
 
@@ -29,10 +30,11 @@ export default function ReceptionHome() {
     <AppLayout active="home">
       <header>
         <div className="text-base text-muted">{today}</div>
-        <h1 className="mt-1 mb-0 text-[32px] font-bold">Good morning, {user.name}</h1>
+        <h1 className="mt-1 mb-0 text-[32px] font-bold">{isAdmin ? "Clinic today" : `Good morning, ${user.name}`}</h1>
+        {isAdmin && <p className="mt-1 mb-0 text-base text-muted">What is happening at the clinic today. Reception and the doctor handle the patients.</p>}
       </header>
 
-      {doctorIsFree && nextPatient && (
+      {!isAdmin && doctorIsFree && nextPatient && (
         <DoctorFreeBanner
           nextName={nextPatient.name}
           lastFinished={lastFinished}
@@ -40,7 +42,7 @@ export default function ReceptionHome() {
         />
       )}
 
-      <QuickActions />
+      {!isAdmin && <QuickActions />}
 
       <PatientBoard
         coming={coming}
@@ -48,9 +50,10 @@ export default function ReceptionHome() {
         withDoctor={withDoctor}
         readyToPay={readyToPay}
         onCheckIn={checkIn}
+        readOnly={isAdmin}
       />
 
-      <TodaySummary paidPatients={paidPatients} collected={formatDalasi(collected)} />
+      <TodaySummary paidPatients={paidPatients} collected={formatDalasi(collected)} linked={!isAdmin} />
     </AppLayout>
   );
 }

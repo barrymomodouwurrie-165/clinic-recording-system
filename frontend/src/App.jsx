@@ -14,9 +14,11 @@ import ReceptionExpenses from "./screens/reception/expenses/ReceptionExpenses";
 import MyPatients from "./screens/doctor/my-patients/MyPatients";
 import PatientHistory from "./screens/doctor/history/PatientHistory";
 import ScanReport from "./screens/doctor/report/ScanReport";
+import AdminExpenses from "./screens/admin/expenses/AdminExpenses";
 import NotBuiltYet from "./screens/NotBuiltYet";
 
-const frontDesk = ["reception", "admin"];
+const frontDesk = ["reception"];
+const clinicStaff = ["reception", "doctor"];
 const everyone = ["reception", "doctor", "admin"];
 
 function only(roles, screen) {
@@ -31,16 +33,17 @@ function App() {
           <Routes>
             <Route path="/" element={<Navigate to="/sign-in" replace />} />
             <Route path="/sign-in" element={<SignIn />} />
-            <Route path="/reception" element={only(frontDesk, <ReceptionHome />)} />
-            <Route path="/patients" element={only(everyone, <FindPatient />)} />
+            <Route path="/reception" element={only(["reception", "admin"], <ReceptionHome />)} />
+            <Route path="/patients" element={only(clinicStaff, <FindPatient />)} />
             <Route path="/patients/new" element={only(frontDesk, <NewPatient />)} />
             <Route path="/patients/:id/report" element={only(["doctor"], <ScanReport />)} />
-            <Route path="/patients/:id/history" element={only(everyone, <PatientHistory />)} />
-            <Route path="/patients/:id" element={only(everyone, <PatientProfile />)} />
+            <Route path="/patients/:id/history" element={only(clinicStaff, <PatientHistory />)} />
+            <Route path="/patients/:id" element={only(frontDesk, <PatientProfile />)} />
             <Route path="/payment/:id" element={only(frontDesk, <TakePayment />)} />
             <Route path="/money-today" element={only(frontDesk, <MoneyToday />)} />
             <Route path="/appointments" element={only(frontDesk, <Appointments />)} />
             <Route path="/doctor" element={only(["doctor"], <MyPatients />)} />
+            <Route path="/expenses" element={only(["admin"], <AdminExpenses />)} />
             <Route path="/reception/expenses" element={only(frontDesk, <ReceptionExpenses />)} />
 
             <Route path="*" element={only(everyone, <NotBuiltYet />)} />

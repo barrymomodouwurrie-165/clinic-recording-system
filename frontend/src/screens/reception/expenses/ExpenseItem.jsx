@@ -3,7 +3,7 @@ import { formatDalasi } from "../../../utils/money";
 
 const smallButton = "min-h-11 cursor-pointer rounded-xl border-2 px-4 text-[15px] font-bold";
 
-export default function ExpenseItem({ expense, isEditing, onEdit, onDelete }) {
+export default function ExpenseItem({ expense, isEditing, onEdit, onDelete, readOnly = false }) {
   const [confirming, setConfirming] = useState(false);
 
   return (
@@ -24,7 +24,7 @@ export default function ExpenseItem({ expense, isEditing, onEdit, onDelete }) {
 
       {isEditing && <span className="text-sm font-bold text-amber-dark">Correcting this expense…</span>}
 
-      {!isEditing && !confirming && (
+      {!readOnly && !isEditing && !confirming && (
         <div className="flex gap-2">
           <button type="button" onClick={onEdit} className={`${smallButton} border-line bg-white text-teal hover:border-teal`}>
             Edit

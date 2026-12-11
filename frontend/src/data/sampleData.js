@@ -177,15 +177,25 @@ export const recentExpenses = [
   { id: 1, date: todayDate, description: "Fuel for the generator", category: "Fuel", amount: 500, paidBy: "Amie" },
   { id: 2, date: todayDate, description: "Cleaning supplies", category: "Cleaning", amount: 250, paidBy: "Amie" },
   { id: 3, date: daysAgo(2), description: "Ultrasound gel (2 bottles)", category: "Medical supplies", amount: 600, paidBy: "Amie" },
-  { id: 4, date: daysAgo(2), description: "Africell credit for the clinic phone", category: "Phone and internet credit", amount: 200, paidBy: "BarryDevHub" },
+  { id: 4, date: daysAgo(2), description: "Africell credit for the clinic phone", category: "Phone and internet credit", amount: 200, paidBy: "Amie" },
   { id: 5, date: daysAgo(3), description: "Water for the waiting room", category: "Water", amount: 150, paidBy: "Amie" },
+  { id: 6, date: daysAgo(8), description: "NAWEC electricity cash power", category: "Electricity", amount: 1500, paidBy: "Amie" },
+  { id: 7, date: daysAgo(9), description: "Fuel for the generator", category: "Fuel", amount: 700, paidBy: "Amie" },
+  { id: 8, date: daysAgo(10), description: "Printer paper and ink", category: "Office supplies", amount: 850, paidBy: "Amie" },
+  { id: 9, date: daysAgo(15), description: "Fix the waiting room fan", category: "Repairs", amount: 600, paidBy: "Amie" },
+  { id: 10, date: daysAgo(18), description: "Gloves and probe covers", category: "Medical supplies", amount: 1200, paidBy: "Amie" },
+  { id: 11, date: daysAgo(26), description: "NAWEC electricity cash power", category: "Electricity", amount: 1500, paidBy: "Amie" },
+  { id: 12, date: daysAgo(30), description: "Fuel for the generator", category: "Fuel", amount: 650, paidBy: "Amie" },
+  { id: 13, date: daysAgo(34), description: "Taxi to collect supplies", category: "Transport", amount: 300, paidBy: "Amie" },
+  { id: 14, date: daysAgo(40), description: "Ultrasound gel (3 bottles)", category: "Medical supplies", amount: 900, paidBy: "Amie" },
+  { id: 15, date: daysAgo(45), description: "Cleaning supplies", category: "Cleaning", amount: 300, paidBy: "Amie" },
 ];
 
 export const todayPayments = [
   { id: 1, time: "8:40am", patient: "Kaddy Bah", exams: "Umbilical Artery Doppler", method: "Wave", reference: "WV-30117", amount: 1200, consultation: 0, takenBy: "Amie" },
   { id: 2, time: "9:15am", patient: "Ndey Sarr", exams: "ABD Pelvic Scan", method: "Cash", reference: "", amount: 1300, consultation: 300, takenBy: "Amie" },
   { id: 3, time: "10:05am", patient: "Aji Touray", exams: "ABD Pelvic Scan", method: "Cash", reference: "", amount: 1000, consultation: 0, takenBy: "Amie" },
-  { id: 4, time: "11:20am", patient: "Fanta Darboe", exams: "ABD Pelvic Scan", method: "Wave", reference: "WV-30482", amount: 1300, consultation: 300, takenBy: "BarryDevHub" },
+  { id: 4, time: "11:20am", patient: "Fanta Darboe", exams: "ABD Pelvic Scan", method: "Wave", reference: "WV-30482", amount: 1300, consultation: 300, takenBy: "Amie" },
   { id: 5, time: "12:10pm", patient: "Jainaba Camara", exams: "Thyroid Scan", method: "Bank", reference: "BK-7781", amount: 1500, consultation: 0, takenBy: "Amie" },
   { id: 6, time: "12:45pm", patient: "Rohey Ceesay", exams: "ABD Pelvic Scan", method: "Cash", reference: "", amount: 1300, consultation: 300, takenBy: "Amie" },
 ];

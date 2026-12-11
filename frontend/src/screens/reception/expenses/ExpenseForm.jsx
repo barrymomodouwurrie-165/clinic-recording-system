@@ -5,18 +5,16 @@ import DatePicker from "../../../components/DatePicker";
 import MoneyField from "../../../components/MoneyField";
 import SelectField from "../../../components/SelectField";
 import { expenseCategories } from "../../../data/expenseCategories";
-import { formatDate, isValidDate, parseDate } from "../../../utils/dates";
-import { earliestReceptionDate } from "./expenseRules";
+import { isValidDate, parseDate } from "../../../utils/dates";
 
-function dateError(date, today) {
+function dateError(date, today, earliestDate) {
   if (!isValidDate(date)) return "Choose a date.";
   if (parseDate(date) > parseDate(today)) return "The date can't be after today.";
-  const earliest = earliestReceptionDate(today);
-  if (parseDate(date) < earliest) return `The date must be from ${formatDate(earliest)} to today.`;
+  if (earliestDate && parseDate(date) < parseDate(earliestDate)) return `The date must be from ${earliestDate} to today.`;
   return "";
 }
 
-export default function ExpenseForm({ editing, today, staffNames, currentUser, onSave, onCancelEdit }) {
+export default function ExpenseForm({ editing, today, earliestDate, staffNames, currentUser, onSave, onCancelEdit }) {
   const blank = { date: today, amount: "", description: "", category: "", paidBy: currentUser };
   const [form, setForm] = useState(editing ? { ...editing, amount: String(editing.amount) } : blank);
   const [triedToSave, setTriedToSave] = useState(false);
@@ -24,7 +22,7 @@ export default function ExpenseForm({ editing, today, staffNames, currentUser, o
   const set = (field) => (value) => setForm({ ...form, [field]: value });
   const amount = Number(form.amount || 0);
   const errors = {
-    date: triedToSave ? dateError(form.date, today) : "",
+    date: triedToSave ? dateError(form.date, today, earliestDate) : "",
     amount: triedToSave && amount === 0 ? "Enter the amount." : "",
     description: triedToSave && !form.description.trim() ? "Say what the money was for." : "",
     category: triedToSave && !form.category ? "Choose a category." : "",
@@ -32,7 +30,7 @@ export default function ExpenseForm({ editing, today, staffNames, currentUser, o
 
   function save() {
     setTriedToSave(true);
-    if (dateError(form.date, today) || amount === 0 || !form.description.trim() || !form.category) return;
+    if (dateError(form.date, today, earliestDate) || amount === 0 || !form.description.trim() || !form.category) return;
     onSave({ ...form, amount, description: form.description.trim() });
     if (!editing) {
       setForm(blank);
@@ -47,7 +45,7 @@ export default function ExpenseForm({ editing, today, staffNames, currentUser, o
           id="expense-date"
           label="Date"
           value={form.date}
-          min={formatDate(earliestReceptionDate(today))}
+          min={earliestDate}
           max={today}
           onChange={set("date")}
           error={errors.date}

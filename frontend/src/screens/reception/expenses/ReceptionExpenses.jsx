@@ -7,8 +7,10 @@ import { formatDalasi } from "../../../utils/money";
 import { staffAccounts, today, todayDate } from "../../../data/sampleData";
 import { useSession } from "../../../store/session";
 import { useClinicData } from "../../../store/clinicData";
+import { earliestReceptionDate } from "./expenseRules";
+import { formatDate } from "../../../utils/dates";
 
-const staffNames = staffAccounts.map((s) => s.name);
+const staffNames = staffAccounts.filter((s) => s.role !== "admin").map((s) => s.name);
 
 export default function ReceptionExpenses() {
   const { user } = useSession();
@@ -58,6 +60,7 @@ export default function ReceptionExpenses() {
             key={editing ? editing.id : "new"}
             editing={editing}
             today={todayDate}
+            earliestDate={formatDate(earliestReceptionDate(todayDate))}
             staffNames={staffNames}
             currentUser={user.name}
             onSave={saveExpense}
