@@ -2,10 +2,11 @@ import { useState } from "react";
 import BillCard from "./BillCard";
 import PaymentCard from "./PaymentCard";
 import PaymentSaved from "./PaymentSaved";
-import { CONSULTATION_FEE, defaultPrice } from "../../../data/exams";
+import { useClinicData } from "../../../store/clinicData";
 
 export default function PaymentContent({ patient, todayExams, referredBy = "", onRecord }) {
-  const [startingExams] = useState(() => todayExams.map((name) => ({ name, price: defaultPrice(name) })));
+  const { priceOf, consultationFee: feeAmount } = useClinicData();
+  const [startingExams] = useState(() => todayExams.map((name) => ({ name, price: priceOf(name) })));
   const [startingBalance] = useState(patient.balance);
   const startingTotal = startingExams.reduce((sum, e) => sum + (e.price || 0), 0);
   const earlierBalance = Math.max(0, startingBalance - startingTotal);
@@ -17,7 +18,7 @@ export default function PaymentContent({ patient, todayExams, referredBy = "", o
   const [triedToSave, setTriedToSave] = useState(false);
   const [saved, setSaved] = useState(null);
 
-  const consultationFee = hasExams && referred === "No" ? CONSULTATION_FEE : 0;
+  const consultationFee = hasExams && referred === "No" ? feeAmount : 0;
   const examsTotal = exams.reduce((sum, e) => sum + (e.price || 0), 0);
   const total = examsTotal + consultationFee + earlierBalance;
   const received = Number(payment.received || 0);

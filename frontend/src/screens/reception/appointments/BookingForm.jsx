@@ -2,9 +2,10 @@ import { useState } from "react";
 import Card from "../../../components/Card";
 import SelectField from "../../../components/SelectField";
 import PatientPicker from "./PatientPicker";
-import { exams } from "../../../data/exams";
+import { useClinicData } from "../../../store/clinicData";
 
 export default function BookingForm({ dayLabel, time, startPatient, onBook, onCancel }) {
+  const { examList } = useClinicData();
   const [patient, setPatient] = useState(startPatient);
   const [exam, setExam] = useState("");
   const [triedToBook, setTriedToBook] = useState(false);
@@ -31,7 +32,7 @@ export default function BookingForm({ dayLabel, time, startPatient, onBook, onCa
         id="booking-exam"
         label="Exam"
         placeholder="Choose an exam"
-        options={exams.map((e) => e.name)}
+        options={examList.map((e) => e.name)}
         value={exam}
         onChange={setExam}
         error={triedToBook && !exam ? "Choose an exam." : ""}

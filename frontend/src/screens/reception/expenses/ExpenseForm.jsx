@@ -4,7 +4,7 @@ import TextField from "../../../components/TextField";
 import DatePicker from "../../../components/DatePicker";
 import MoneyField from "../../../components/MoneyField";
 import SelectField from "../../../components/SelectField";
-import { expenseCategories } from "../../../data/expenseCategories";
+import { useClinicData } from "../../../store/clinicData";
 import { isValidDate, parseDate } from "../../../utils/dates";
 
 function dateError(date, today, earliestDate) {
@@ -15,6 +15,7 @@ function dateError(date, today, earliestDate) {
 }
 
 export default function ExpenseForm({ editing, today, earliestDate, staffNames, currentUser, onSave, onCancelEdit }) {
+  const { categories } = useClinicData();
   const blank = { date: today, amount: "", description: "", category: "", paidBy: currentUser };
   const [form, setForm] = useState(editing ? { ...editing, amount: String(editing.amount) } : blank);
   const [triedToSave, setTriedToSave] = useState(false);
@@ -66,7 +67,7 @@ export default function ExpenseForm({ editing, today, earliestDate, staffNames, 
           id="expense-category"
           label="Category"
           placeholder="Choose a category"
-          options={expenseCategories}
+          options={editing && !categories.includes(editing.category) ? [...categories, editing.category] : categories}
           value={form.category}
           onChange={set("category")}
           error={errors.category}

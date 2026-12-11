@@ -12,8 +12,3 @@ export const exams = [
   { name: "Echocardiogram", price: 2000 },
   { name: "Umbilical Artery Doppler", price: 2500 },
 ];
-
-export function defaultPrice(examName) {
-  const exam = exams.find((e) => e.name === examName);
-  return exam ? exam.price : null;
-}

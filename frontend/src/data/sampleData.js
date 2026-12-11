@@ -20,9 +20,9 @@ function weekdayAhead(count) {
 }
 
 export const staffAccounts = [
-  { username: "amie", name: "Amie", role: "reception", home: "/reception" },
-  { username: "dr", name: "Dr.", role: "doctor", home: "/doctor" },
-  { username: "barrydevhub", name: "BarryDevHub", role: "admin", home: "/reception" },
+  { id: 1, username: "amie", name: "Amie", role: "reception", phone: "+220 7001234", password: "" },
+  { id: 2, username: "dr", name: "Dr.", role: "doctor", phone: "+220 9901234", password: "" },
+  { id: 3, username: "barrydevhub", name: "BarryDevHub", role: "admin", phone: "", password: "" },
 ];
 
 export const todayPatients = [

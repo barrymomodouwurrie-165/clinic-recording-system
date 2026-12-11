@@ -2,12 +2,11 @@ import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import logo from "../../assets/logo.jpeg";
 import TextField from "../../components/TextField";
-import { staffAccounts } from "../../data/sampleData";
 import { useSession } from "../../store/session";
 
 export default function SignIn() {
   const navigate = useNavigate();
-  const { user, signIn } = useSession();
+  const { user, findAccount, signIn } = useSession();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [keepSignedIn, setKeepSignedIn] = useState(true);
@@ -15,15 +14,12 @@ export default function SignIn() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    const account = staffAccounts.find(
-      (a) => a.username === username.trim().toLowerCase()
-    );
+    const account = findAccount(username, password);
     if (!account) {
       setError("Wrong username or password. Please try again.");
       return;
     }
-    signIn(account, keepSignedIn);
-    navigate(account.home);
+    navigate(signIn(account, keepSignedIn));
   }
 
   if (user) return <Navigate to={user.home} replace />;

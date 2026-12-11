@@ -1,3 +1,9 @@
+export const roleHomes = {
+  reception: "/reception",
+  doctor: "/doctor",
+  admin: "/reception",
+};
+
 export const roles = {
   reception: { title: "Reception", color: "bg-role-reception" },
   doctor: { title: "Doctor", color: "bg-role-doctor" },

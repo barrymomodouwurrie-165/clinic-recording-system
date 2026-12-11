@@ -13,7 +13,8 @@ import {
 } from "../data/sampleData";
 import { currentTime } from "../utils/dates";
 import { formatDalasi } from "../utils/money";
-import { defaultPrice } from "../data/exams";
+import { CONSULTATION_FEE, exams as startingExams } from "../data/exams";
+import { expenseCategories } from "../data/expenseCategories";
 import { historyExpenses, historyPayments } from "../data/sampleHistory";
 
 let lastId = Date.now();
@@ -48,6 +49,11 @@ export default function ClinicDataProvider({ children }) {
   const [activity, setActivity] = useState([]);
   const [closedDays, setClosedDays] = useState([]);
   const [lastFinished, setLastFinished] = useState(lastFinishedPatient);
+  const [examList, setExamList] = useState(startingExams);
+  const [consultationFee, setConsultationFee] = useState(CONSULTATION_FEE);
+  const [categories, setCategories] = useState(expenseCategories);
+
+  const priceOf = (name) => examList.find((e) => e.name === name)?.price ?? null;
 
   const board = buildBoard(patients, visits, bookings, todayDate);
   const waitingCount = board.filter((p) => p.stage === "waiting").length;
@@ -144,7 +150,7 @@ export default function ClinicDataProvider({ children }) {
   function finishVisit(patientId) {
     const visit = visits.find((v) => v.patientId === patientId && v.stage === "doctor");
     if (!visit || visit.exams.length === 0) return;
-    const examsCost = visit.exams.reduce((sum, name) => sum + (defaultPrice(name) || 0), 0);
+    const examsCost = visit.exams.reduce((sum, name) => sum + (priceOf(name) || 0), 0);
     setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, stage: "pay" } : v)));
     changePatient(patientId, (p) => ({ ...p, balance: p.balance + examsCost }));
     setLastFinished(patients.find((p) => p.id === patientId)?.name || "");
@@ -214,11 +220,66 @@ export default function ClinicDataProvider({ children }) {
     logActivity("Deleted an expense", before, null);
   }
 
+  function addExam(name, price) {
+    setExamList((list) => [...list, { name, price }]);
+    logActivity("Added an exam", null, { name, price });
+  }
+
+  function changeExamPrice(name, price) {
+    const before = examList.find((e) => e.name === name);
+    setExamList((list) => list.map((e) => (e.name === name ? { ...e, price } : e)));
+    logActivity("Changed an exam price", before, { name, price });
+  }
+
+  function changeConsultationFee(fee) {
+    logActivity("Changed the consultation fee", { amount: consultationFee }, { amount: fee });
+    setConsultationFee(fee);
+  }
+
+  function addCategory(name) {
+    setCategories((list) => [...list, name]);
+    logActivity("Added an expense category", null, { name });
+  }
+
+  function removeCategory(name) {
+    setCategories((list) => list.filter((c) => c !== name));
+    logActivity("Removed an expense category", { name }, null);
+  }
+
+  function backupData() {
+    return { patients, visits, bookings, payments, expenses, activity, closedDays, examList, consultationFee, categories };
+  }
+
+  function restoreData(data) {
+    setPatients(data.patients);
+    setVisits(data.visits);
+    setBookings(data.bookings);
+    setPayments(data.payments);
+    setExpenses(data.expenses);
+    setActivity(data.activity);
+    setClosedDays(data.closedDays);
+    setExamList(data.examList);
+    setConsultationFee(data.consultationFee);
+    setCategories(data.categories);
+  }
+
   function closeDay(counted) {
     setClosedDays((list) => [...list, { date: todayDate, counted, closedBy: who, time: currentTime() }]);
   }
 
   const value = {
+    examList,
+    consultationFee,
+    categories,
+    priceOf,
+    addExam,
+    changeExamPrice,
+    changeConsultationFee,
+    addCategory,
+    removeCategory,
+    logActivity,
+    backupData,
+    restoreData,
     today: todayDate,
     patients,
     board,

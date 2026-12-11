@@ -1,8 +1,9 @@
 import SelectField from "../../../components/SelectField";
-import { exams } from "../../../data/exams";
+import { useClinicData } from "../../../store/clinicData";
 
 export default function ExamChooser({ chosen, onChange, error }) {
-  const options = exams.map((e) => e.name).filter((name) => !chosen.includes(name));
+  const { examList } = useClinicData();
+  const options = examList.map((e) => e.name).filter((name) => !chosen.includes(name));
 
   return (
     <div className="flex flex-col gap-3 rounded-xl bg-white p-4 text-ink">

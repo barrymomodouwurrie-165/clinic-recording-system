@@ -4,16 +4,16 @@ import Icon from "../../../components/Icon";
 import ExpenseForm from "./ExpenseForm";
 import RecentExpensesList from "./RecentExpensesList";
 import { formatDalasi } from "../../../utils/money";
-import { staffAccounts, today, todayDate } from "../../../data/sampleData";
+import { today, todayDate } from "../../../data/sampleData";
 import { useSession } from "../../../store/session";
 import { useClinicData } from "../../../store/clinicData";
 import { earliestReceptionDate } from "./expenseRules";
 import { formatDate } from "../../../utils/dates";
 
-const staffNames = staffAccounts.filter((s) => s.role !== "admin").map((s) => s.name);
 
 export default function ReceptionExpenses() {
-  const { user } = useSession();
+  const { user, accounts } = useSession();
+  const staffNames = accounts.filter((s) => s.role !== "admin" && s.active !== false).map((s) => s.name);
   const { expenses, addExpense, editExpense, deleteExpense: removeExpense } = useClinicData();
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState("");
