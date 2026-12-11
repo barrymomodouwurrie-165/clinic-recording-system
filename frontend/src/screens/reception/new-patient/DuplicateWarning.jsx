@@ -8,7 +8,7 @@ export default function DuplicateWarning({ patient }) {
     >
       <div className="text-[17px] font-bold">This patient may already be registered</div>
       <div className="text-[15px]">
-        {patient.name} · {patient.phone} · {patient.clinicNo} · Last visit {patient.lastVisit}
+        {patient.name} · {patient.phone} · {patient.clinicNo}{patient.lastVisit && ` · Last visit ${patient.lastVisit}`}
       </div>
       <Link
         to={`/patients/${patient.id}`}

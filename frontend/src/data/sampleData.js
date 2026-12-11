@@ -19,8 +19,6 @@ function weekdayAhead(count) {
   return formatDate(date);
 }
 
-export const receptionUser = "Amie";
-
 export const staffAccounts = [
   { username: "amie", name: "Amie", role: "reception", home: "/reception" },
   { username: "dr", name: "Dr.", role: "doctor", home: "/doctor" },
@@ -35,8 +33,6 @@ export const todayPatients = [
   { id: 5, name: "Mariama Jallow", exam: "ABD Pelvic Scan + UA Doppler", exams: ["ABD Pelvic Scan", "Umbilical Artery Doppler"], due: "D3,500", stage: "pay" },
   { id: 6, name: "Kaddy Bah", exam: "Balance from this morning", exams: [], due: "D1,300", stage: "pay" },
 ];
-
-export const waitingCount = todayPatients.filter((p) => p.stage === "waiting").length;
 
 export const allPatients = [
   {
@@ -146,8 +142,6 @@ export const allPatients = [
 
 export const lastFinishedPatient = "Mariama Jallow";
 
-export const todayTotals = { paidPatients: 5, collected: "D7,600" };
-
 export const appointments = [
   { id: 1, date: todayDate, time: "2:30pm", patientId: 1, exam: "ABD Pelvic Scan" },
   { id: 2, date: todayDate, time: "3:00pm", patientId: 2, exam: "Trans Vaginal Scan (TVS)" },
@@ -166,8 +160,6 @@ export const recentExpenses = [
   { id: 4, date: daysAgo(2), description: "Africell credit for the clinic phone", category: "Phone and internet credit", amount: 200, paidBy: "BarryDevHub" },
   { id: 5, date: daysAgo(3), description: "Water for the waiting room", category: "Water", amount: 150, paidBy: "Amie" },
 ];
-
-export const todayExpenses = recentExpenses.filter((e) => e.date === todayDate);
 
 export const todayPayments = [
   { id: 1, time: "8:40am", patient: "Kaddy Bah", exams: "Umbilical Artery Doppler", method: "Wave", reference: "WV-30117", amount: 1200, consultation: 0, takenBy: "Amie" },

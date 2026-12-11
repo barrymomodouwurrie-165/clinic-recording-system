@@ -6,18 +6,19 @@ import PhoneField from "../../../components/PhoneField";
 import ChoiceButtons from "../../../components/ChoiceButtons";
 import MoreDetails from "./MoreDetails";
 import DuplicateWarning from "./DuplicateWarning";
-import { allPatients, receptionUser, waitingCount } from "../../../data/sampleData";
+import { useClinicData } from "../../../store/clinicData";
 
-function findDuplicate(name, phone) {
+function findDuplicate(patients, name, phone) {
   const cleanName = name.trim().toLowerCase();
   if (!cleanName || phone.length !== 7) return null;
-  return allPatients.find(
+  return patients.find(
     (p) => p.name.toLowerCase() === cleanName && p.phone.replace(/\D/g, "").endsWith(phone)
   );
 }
 
 export default function NewPatient() {
   const navigate = useNavigate();
+  const { patients, addPatient, checkIn } = useClinicData();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [sex, setSex] = useState("");
@@ -28,16 +29,30 @@ export default function NewPatient() {
 
   const nameError = triedToSave && !name.trim() ? "Enter the patient's name." : "";
   const phoneError = triedToSave && phone.length !== 7 ? "Enter the 7-digit phone number." : "";
-  const duplicate = findDuplicate(name, phone);
+  const duplicate = findDuplicate(patients, name, phone);
 
-  function save(goTo) {
+  function save(andCheckIn) {
     setTriedToSave(true);
     if (!name.trim() || phone.length !== 7) return;
-    navigate(goTo);
+    const patient = addPatient({
+      name: name.trim(),
+      phone: `+220 ${phone}`,
+      sex,
+      age: age === "" ? "" : Number(age),
+      area: details.area.trim(),
+      nationality: details.nationality,
+      escort: details.escort.trim(),
+    });
+    if (andCheckIn) {
+      checkIn(patient.id);
+      navigate("/reception");
+    } else {
+      navigate(`/appointments?patient=${patient.id}`);
+    }
   }
 
   return (
-    <AppLayout role="reception" active="patients" user={receptionUser} badges={{ home: waitingCount }}>
+    <AppLayout active="patients">
       <header>
         <h1 className="m-0 text-[32px] font-bold">New patient</h1>
         <p className="mt-1 mb-0 text-base text-muted">First time at the clinic</p>
@@ -90,14 +105,14 @@ export default function NewPatient() {
         <div className="flex flex-wrap gap-3 pt-2">
           <button
             type="button"
-            onClick={() => save("/reception")}
+            onClick={() => save(true)}
             className="min-h-14 flex-[1_1_220px] cursor-pointer rounded-xl bg-teal px-6 text-lg font-bold text-white hover:bg-teal-dark"
           >
             Save and check in
           </button>
           <button
             type="button"
-            onClick={() => save("/appointments")}
+            onClick={() => save(false)}
             className="min-h-14 flex-[1_1_220px] cursor-pointer rounded-xl border-2 border-line bg-white px-6 text-lg font-bold text-ink hover:border-teal"
           >
             Save and book later

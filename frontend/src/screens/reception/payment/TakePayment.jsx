@@ -1,15 +1,16 @@
 import { Link, useParams } from "react-router-dom";
 import AppLayout from "../../../components/layout/AppLayout";
 import PaymentContent from "./PaymentContent";
-import { allPatients, receptionUser, todayPatients, waitingCount } from "../../../data/sampleData";
+import { useClinicData } from "../../../store/clinicData";
 
 export default function TakePayment() {
   const { id } = useParams();
-  const patient = allPatients.find((p) => p.id === Number(id));
-  const visit = todayPatients.find((p) => p.id === Number(id));
+  const { patients, board, recordPayment } = useClinicData();
+  const patient = patients.find((p) => p.id === Number(id));
+  const visit = board.find((p) => p.id === Number(id) && p.stage !== "done");
 
   return (
-    <AppLayout role="reception" active="home" user={receptionUser} badges={{ home: waitingCount }}>
+    <AppLayout active="home">
       {patient ? (
         <>
           <header>
@@ -18,7 +19,12 @@ export default function TakePayment() {
               <strong className="text-ink">{patient.name}</strong> · {patient.clinicNo}
             </p>
           </header>
-          <PaymentContent key={patient.id} patient={patient} todayExams={visit ? visit.exams : []} />
+          <PaymentContent
+            key={patient.id}
+            patient={patient}
+            todayExams={visit && visit.exams ? visit.exams : []}
+            onRecord={(payment) => recordPayment(patient.id, payment)}
+          />
         </>
       ) : (
         <div className="flex flex-col items-start gap-3">

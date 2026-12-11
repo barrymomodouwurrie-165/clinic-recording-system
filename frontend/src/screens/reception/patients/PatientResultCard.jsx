@@ -1,6 +1,13 @@
 import { Link } from "react-router-dom";
 
-export default function PatientResultCard({ patient, checkedIn, onCheckIn }) {
+const stageText = {
+  waiting: "Checked in — waiting for doctor",
+  doctor: "With the doctor now",
+  pay: "Ready to pay",
+  done: "Seen today",
+};
+
+export default function PatientResultCard({ patient, stage, canCheckIn, onCheckIn }) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line-soft bg-white p-[18px] shadow-[0_1px_2px_rgba(20,32,29,0.08)]">
       <div className="flex items-start justify-between gap-2">
@@ -12,14 +19,15 @@ export default function PatientResultCard({ patient, checkedIn, onCheckIn }) {
 
       <div className="flex flex-col gap-1 text-[15px] text-muted">
         <span>{patient.phone}</span>
-        <span>Last visit: {patient.lastVisit}</span>
+        <span>{patient.lastVisit ? `Last visit: ${patient.lastVisit}` : "No visits yet"}</span>
       </div>
 
-      {checkedIn ? (
+      {stage && (
         <div className="flex min-h-[52px] items-center justify-center rounded-xl bg-amber-soft text-base font-bold text-amber-dark">
-          Checked in — waiting for doctor
+          {stageText[stage]}
         </div>
-      ) : (
+      )}
+      {!stage && canCheckIn && (
         <button
           type="button"
           onClick={() => onCheckIn(patient.id)}

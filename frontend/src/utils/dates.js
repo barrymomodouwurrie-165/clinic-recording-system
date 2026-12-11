@@ -46,3 +46,10 @@ export function addMonths(date, months) {
 export function daysBetween(from, to) {
   return Math.round((to.getTime() - from.getTime()) / DAY);
 }
+
+export function currentTime() {
+  const now = new Date();
+  const hours = now.getHours();
+  const mins = String(now.getMinutes()).padStart(2, "0");
+  return `${hours % 12 || 12}:${mins}${hours >= 12 ? "pm" : "am"}`;
+}

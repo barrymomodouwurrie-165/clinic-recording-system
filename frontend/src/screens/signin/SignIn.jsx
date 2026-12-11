@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import ClinicLogo from "../../components/ClinicLogo";
 import TextField from "../../components/TextField";
 import { staffAccounts } from "../../data/sampleData";
+import { useSession } from "../../store/session";
 
 export default function SignIn() {
   const navigate = useNavigate();
+  const { user, signIn } = useSession();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [keepSignedIn, setKeepSignedIn] = useState(true);
@@ -20,8 +22,11 @@ export default function SignIn() {
       setError("Wrong username or password. Please try again.");
       return;
     }
+    signIn(account, keepSignedIn);
     navigate(account.home);
   }
+
+  if (user) return <Navigate to={user.home} replace />;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-page p-5">

@@ -1,10 +1,18 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Icon from "../Icon";
 import ClinicLogo from "../ClinicLogo";
 import { menus, roles } from "../../config/menus";
+import { useSession } from "../../store/session";
 
 export default function Sidebar({ role, active, user, badges = {} }) {
   const roleInfo = roles[role];
+  const { signOut } = useSession();
+  const navigate = useNavigate();
+
+  function handleSignOut() {
+    signOut();
+    navigate("/sign-in");
+  }
 
   return (
     <nav
@@ -55,13 +63,14 @@ export default function Sidebar({ role, active, user, badges = {} }) {
           <span className="size-[9px] shrink-0 rounded-full bg-[#4ade80]" />
           Everything is saved
         </div>
-        <Link
-          to="/sign-in"
-          className="flex min-h-[50px] items-center gap-3 rounded-xl border border-menu-border px-3.5 text-base font-semibold text-menu-text no-underline hover:bg-white/10"
+        <button
+          type="button"
+          onClick={handleSignOut}
+          className="flex min-h-[50px] cursor-pointer items-center gap-3 rounded-xl border border-menu-border bg-transparent px-3.5 text-base font-semibold text-menu-text hover:bg-white/10"
         >
           <Icon name="signOut" size={20} />
           Sign out
-        </Link>
+        </button>
       </div>
     </nav>
   );

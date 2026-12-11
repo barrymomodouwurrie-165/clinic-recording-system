@@ -3,31 +3,28 @@ import { Link } from "react-router-dom";
 import AppLayout from "../../../components/layout/AppLayout";
 import SearchBox from "./SearchBox";
 import PatientResultCard from "./PatientResultCard";
-import { allPatients, receptionUser, waitingCount } from "../../../data/sampleData";
-import { parseDate } from "../../../utils/dates";
+import { useSession } from "../../../store/session";
+import { useClinicData } from "../../../store/clinicData";
+import { isValidDate, parseDate } from "../../../utils/dates";
 import { matchesPatient } from "../../../utils/patientSearch";
 
-const recentPatients = [...allPatients]
-  .sort((a, b) => parseDate(b.lastVisit) - parseDate(a.lastVisit))
-  .slice(0, 6);
+const visitTime = (p) => (isValidDate(p.lastVisit) ? parseDate(p.lastVisit).getTime() : 0);
 
 export default function FindPatient() {
   const [search, setSearch] = useState("");
-  const [checkedIn, setCheckedIn] = useState([]);
+  const { user } = useSession();
+  const { patients, board, checkIn } = useClinicData();
 
+  const recentPatients = [...patients].sort((a, b) => visitTime(b) - visitTime(a)).slice(0, 6);
   const hasSearch = search.trim().length > 0;
-  const results = hasSearch ? allPatients.filter((p) => matchesPatient(p, search)) : recentPatients;
+  const results = hasSearch ? patients.filter((p) => matchesPatient(p, search)) : recentPatients;
+  const stageOf = (id) => board.find((p) => p.id === id && p.stage !== "coming")?.stage || null;
   const title = hasSearch
     ? `${results.length} ${results.length === 1 ? "patient" : "patients"} found`
     : "Recent patients";
 
   return (
-    <AppLayout
-      role="reception"
-      active="patients"
-      user={receptionUser}
-      badges={{ home: waitingCount + checkedIn.length }}
-    >
+    <AppLayout active="patients">
       <header>
         <h1 className="m-0 text-[32px] font-bold">Find a patient</h1>
         <p className="mt-1 mb-0 text-base text-muted">
@@ -45,15 +42,16 @@ export default function FindPatient() {
               <PatientResultCard
                 key={p.id}
                 patient={p}
-                checkedIn={checkedIn.includes(p.id)}
-                onCheckIn={(id) => setCheckedIn((list) => [...list, id])}
+                stage={stageOf(p.id)}
+                canCheckIn={user.role !== "doctor"}
+                onCheckIn={checkIn}
               />
             ))}
           </div>
         </section>
       )}
 
-      {hasSearch && results.length === 0 && (
+      {hasSearch && results.length === 0 && user.role !== "doctor" && (
         <div className="flex flex-col items-start gap-3 rounded-2xl border border-line-soft bg-white p-6">
           <div className="text-[19px] font-bold">No patient found</div>
           <div className="text-base text-muted">

@@ -7,12 +7,11 @@ import BalanceCard from "./BalanceCard";
 import PregnancyCard from "./PregnancyCard";
 import Timeline from "./Timeline";
 
-export default function ProfileContent({ initialPatient, today }) {
-  const [patient, setPatient] = useState(initialPatient);
+export default function ProfileContent({ patient, today, onSave }) {
   const [editing, setEditing] = useState(false);
 
   function saveDetails(updated) {
-    setPatient(updated);
+    onSave(updated);
     setEditing(false);
   }
 

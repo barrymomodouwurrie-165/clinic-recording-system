@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { allPatients } from "../../../data/sampleData";
+import { useClinicData } from "../../../store/clinicData";
 import { matchesPatient } from "../../../utils/patientSearch";
 
 export default function PatientPicker({ patient, onPick, error }) {
   const [search, setSearch] = useState("");
-  const results = allPatients.filter((p) => matchesPatient(p, search)).slice(0, 5);
+  const { patients } = useClinicData();
+  const results = patients.filter((p) => matchesPatient(p, search)).slice(0, 5);
 
   if (patient) {
     return (

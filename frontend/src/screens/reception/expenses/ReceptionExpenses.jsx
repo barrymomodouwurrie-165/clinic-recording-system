@@ -4,35 +4,31 @@ import Icon from "../../../components/Icon";
 import ExpenseForm from "./ExpenseForm";
 import RecentExpensesList from "./RecentExpensesList";
 import { formatDalasi } from "../../../utils/money";
-import {
-  receptionUser,
-  recentExpenses,
-  staffAccounts,
-  today,
-  todayDate,
-  waitingCount,
-} from "../../../data/sampleData";
+import { staffAccounts, today, todayDate } from "../../../data/sampleData";
+import { useSession } from "../../../store/session";
+import { useClinicData } from "../../../store/clinicData";
 
 const staffNames = staffAccounts.map((s) => s.name);
 
 export default function ReceptionExpenses() {
-  const [expenses, setExpenses] = useState(recentExpenses);
+  const { user } = useSession();
+  const { expenses, addExpense, editExpense, deleteExpense: removeExpense } = useClinicData();
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState("");
 
   function saveExpense(expense) {
     if (editing) {
-      setExpenses(expenses.map((e) => (e.id === editing.id ? { ...expense, id: editing.id } : e)));
+      editExpense(editing.id, expense);
       setMessage(`Changes saved: ${expense.description} — ${formatDalasi(expense.amount)}`);
       setEditing(null);
       return;
     }
-    setExpenses([...expenses, { ...expense, id: Date.now() }]);
+    addExpense(expense);
     setMessage(`Saved: ${expense.description} — ${formatDalasi(expense.amount)} on ${expense.date}`);
   }
 
   function deleteExpense(expense) {
-    setExpenses(expenses.filter((e) => e.id !== expense.id));
+    removeExpense(expense.id);
     if (editing?.id === expense.id) setEditing(null);
     setMessage(`Deleted: ${expense.description} — ${formatDalasi(expense.amount)}`);
   }
@@ -43,7 +39,7 @@ export default function ReceptionExpenses() {
   }
 
   return (
-    <AppLayout role="reception" active="expenses" user={receptionUser} badges={{ home: waitingCount }}>
+    <AppLayout active="expenses">
       <header>
         <div className="text-base text-muted">{today}</div>
         <h1 className="mt-1 mb-0 text-[32px] font-bold">Expenses</h1>
@@ -63,7 +59,7 @@ export default function ReceptionExpenses() {
             editing={editing}
             today={todayDate}
             staffNames={staffNames}
-            currentUser={receptionUser}
+            currentUser={user.name}
             onSave={saveExpense}
             onCancelEdit={() => setEditing(null)}
           />

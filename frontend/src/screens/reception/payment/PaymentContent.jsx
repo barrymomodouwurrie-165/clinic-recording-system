@@ -4,10 +4,11 @@ import PaymentCard from "./PaymentCard";
 import PaymentSaved from "./PaymentSaved";
 import { CONSULTATION_FEE, defaultPrice } from "../../../data/exams";
 
-export default function PaymentContent({ patient, todayExams }) {
-  const startingExams = todayExams.map((name) => ({ name, price: defaultPrice(name) }));
+export default function PaymentContent({ patient, todayExams, onRecord }) {
+  const [startingExams] = useState(() => todayExams.map((name) => ({ name, price: defaultPrice(name) })));
+  const [startingBalance] = useState(patient.balance);
   const startingTotal = startingExams.reduce((sum, e) => sum + (e.price || 0), 0);
-  const earlierBalance = Math.max(0, patient.balance - startingTotal);
+  const earlierBalance = Math.max(0, startingBalance - startingTotal);
   const hasExams = startingExams.length > 0;
 
   const [exams, setExams] = useState(startingExams);
@@ -36,13 +37,23 @@ export default function PaymentContent({ patient, todayExams }) {
   function save() {
     setTriedToSave(true);
     if (pricesMissing || referralMissing || !payment.method || received === 0) return;
-    setSaved({
-      received,
+    const kept = Math.min(received, total);
+    const result = {
+      received: kept,
       method: payment.method,
       reference: payment.reference.trim(),
       owed: Math.max(0, total - received),
-      consultationPaid: Math.min(received, consultationFee),
+      consultationPaid: Math.min(kept, consultationFee),
+    };
+    onRecord({
+      amount: result.received,
+      consultation: result.consultationPaid,
+      method: result.method,
+      reference: result.reference,
+      owed: result.owed,
+      exams: exams.map((e) => e.name),
     });
+    setSaved(result);
   }
 
   if (saved) {

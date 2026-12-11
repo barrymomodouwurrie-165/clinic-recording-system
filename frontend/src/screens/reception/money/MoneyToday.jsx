@@ -6,14 +6,8 @@ import TotalsCard from "./TotalsCard";
 import PaymentsTable from "./PaymentsTable";
 import CashDrawerCheck from "./CashDrawerCheck";
 import OutstandingBalances from "./OutstandingBalances";
-import {
-  allPatients,
-  receptionUser,
-  today,
-  todayExpenses,
-  todayPayments,
-  waitingCount,
-} from "../../../data/sampleData";
+import { today } from "../../../data/sampleData";
+import { useClinicData } from "../../../store/clinicData";
 
 function totalsBy(payments, field, order) {
   const sums = {};
@@ -23,9 +17,13 @@ function totalsBy(payments, field, order) {
 }
 
 export default function MoneyToday() {
-  const [counted, setCounted] = useState("");
+  const { patients, payments, expenses, todayClosing, closeDay: saveClosing, today: todayDate } = useClinicData();
+  const [counted, setCounted] = useState(todayClosing ? todayClosing.counted : "");
   const [triedToClose, setTriedToClose] = useState(false);
-  const [closed, setClosed] = useState(false);
+  const closed = Boolean(todayClosing);
+
+  const todayPayments = payments.filter((p) => p.date === todayDate);
+  const todayExpenses = expenses.filter((e) => e.date === todayDate);
 
   const collected = todayPayments.reduce((sum, p) => sum + p.amount, 0);
   const consultationFees = todayPayments.reduce((sum, p) => sum + p.consultation, 0);
@@ -33,16 +31,16 @@ export default function MoneyToday() {
   const byStaff = totalsBy(todayPayments, "takenBy", []);
   const cashTaken = byMethod.find(([method]) => method === "Cash")[1];
   const expensesTotal = todayExpenses.reduce((sum, e) => sum + e.amount, 0);
-  const owing = allPatients.filter((p) => p.balance > 0);
+  const owing = patients.filter((p) => p.balance > 0);
 
   function closeDay() {
     setTriedToClose(true);
     if (counted === "") return;
-    setClosed(true);
+    saveClosing(counted);
   }
 
   return (
-    <AppLayout role="reception" active="money" user={receptionUser} badges={{ home: waitingCount }}>
+    <AppLayout active="money">
       <header>
         <div className="text-base text-muted">{today}</div>
         <h1 className="mt-1 mb-0 text-[32px] font-bold">Money today</h1>

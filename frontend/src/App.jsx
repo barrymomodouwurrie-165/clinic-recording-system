@@ -1,4 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import SessionProvider from "./store/SessionProvider";
+import ClinicDataProvider from "./store/ClinicDataProvider";
+import RequireRole from "./components/layout/RequireRole";
 import SignIn from "./screens/signin/SignIn";
 import ReceptionHome from "./screens/reception/home/ReceptionHome";
 import FindPatient from "./screens/reception/patients/FindPatient";
@@ -8,26 +11,39 @@ import TakePayment from "./screens/reception/payment/TakePayment";
 import MoneyToday from "./screens/reception/money/MoneyToday";
 import Appointments from "./screens/reception/appointments/Appointments";
 import ReceptionExpenses from "./screens/reception/expenses/ReceptionExpenses";
+import MyPatients from "./screens/doctor/my-patients/MyPatients";
 import NotBuiltYet from "./screens/NotBuiltYet";
+
+const frontDesk = ["reception", "admin"];
+const everyone = ["reception", "doctor", "admin"];
+
+function only(roles, screen) {
+  return <RequireRole roles={roles}>{screen}</RequireRole>;
+}
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/sign-in" replace />} />
-        <Route path="/sign-in" element={<SignIn />} />
-        <Route path="/reception" element={<ReceptionHome />} />
-        <Route path="/patients" element={<FindPatient />} />
-        <Route path="/patients/new" element={<NewPatient />} />
-        <Route path="/patients/:id" element={<PatientProfile />} />
-        <Route path="/payment/:id" element={<TakePayment />} />
-        <Route path="/money-today" element={<MoneyToday />} />
-        <Route path="/appointments" element={<Appointments />} />
-        <Route path="/reception/expenses" element={<ReceptionExpenses />} />
+    <SessionProvider>
+      <ClinicDataProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Navigate to="/sign-in" replace />} />
+            <Route path="/sign-in" element={<SignIn />} />
+            <Route path="/reception" element={only(frontDesk, <ReceptionHome />)} />
+            <Route path="/patients" element={only(everyone, <FindPatient />)} />
+            <Route path="/patients/new" element={only(frontDesk, <NewPatient />)} />
+            <Route path="/patients/:id" element={only(everyone, <PatientProfile />)} />
+            <Route path="/payment/:id" element={only(frontDesk, <TakePayment />)} />
+            <Route path="/money-today" element={only(frontDesk, <MoneyToday />)} />
+            <Route path="/appointments" element={only(frontDesk, <Appointments />)} />
+            <Route path="/doctor" element={only(["doctor"], <MyPatients />)} />
+            <Route path="/reception/expenses" element={only(frontDesk, <ReceptionExpenses />)} />
 
-        <Route path="*" element={<NotBuiltYet />} />
-      </Routes>
-    </BrowserRouter>
+            <Route path="*" element={only(everyone, <NotBuiltYet />)} />
+          </Routes>
+        </BrowserRouter>
+      </ClinicDataProvider>
+    </SessionProvider>
   );
 }
 

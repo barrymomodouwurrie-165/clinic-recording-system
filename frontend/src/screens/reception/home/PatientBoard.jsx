@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import BoardColumn from "./BoardColumn";
+import { formatDalasi } from "../../../utils/money";
 import PatientCard from "./PatientCard";
 
 const bigButton =
@@ -48,7 +49,7 @@ export default function PatientBoard({ coming, waiting, withDoctor, readyToPay, 
 
         <BoardColumn number={4} title="Ready to pay" tone="teal">
           {readyToPay.map((p) => (
-            <PatientCard key={p.id} name={p.name} right={p.due} rightClass="text-owed" exam={p.exam}>
+            <PatientCard key={p.id} name={p.name} right={p.due > 0 ? formatDalasi(p.due) : ""} rightClass="text-owed" exam={p.exam}>
               <Link to={`/payment/${p.id}`} className={bigButton}>
                 Take payment
               </Link>

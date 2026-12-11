@@ -1,0 +1,202 @@
+import { useState } from "react";
+import { ClinicDataContext } from "./clinicData";
+import { useSession } from "./session";
+import { buildBoard } from "./board";
+import {
+  allPatients,
+  appointments,
+  lastFinishedPatient,
+  recentExpenses,
+  todayDate,
+  todayPatients,
+  todayPayments,
+} from "../data/sampleData";
+import { currentTime } from "../utils/dates";
+import { formatDalasi } from "../utils/money";
+import { defaultPrice } from "../data/exams";
+
+let lastId = Date.now();
+function newId() {
+  lastId += 1;
+  return lastId;
+}
+
+const startingVisits = todayPatients
+  .filter((p) => p.stage !== "coming")
+  .map((p) => ({
+    patientId: p.id,
+    exams: p.exams,
+    label: p.exam,
+    stage: p.stage,
+    wait: p.wait,
+    reportDone: p.stage === "pay",
+  }));
+
+const startingPayments = todayPayments.map((p) => ({ ...p, date: todayDate }));
+
+export default function ClinicDataProvider({ children }) {
+  const { user } = useSession();
+  const who = user ? user.name : "";
+
+  const [patients, setPatients] = useState(allPatients);
+  const [visits, setVisits] = useState(startingVisits);
+  const [bookings, setBookings] = useState(appointments);
+  const [payments, setPayments] = useState(startingPayments);
+  const [expenses, setExpenses] = useState(recentExpenses);
+  const [activity, setActivity] = useState([]);
+  const [closedDays, setClosedDays] = useState([]);
+  const [lastFinished, setLastFinished] = useState(lastFinishedPatient);
+
+  const board = buildBoard(patients, visits, bookings, todayDate);
+  const waitingCount = board.filter((p) => p.stage === "waiting").length;
+  const todayClosing = closedDays.find((d) => d.date === todayDate) || null;
+
+  function changePatient(id, change) {
+    setPatients((list) => list.map((p) => (p.id === id ? change(p) : p)));
+  }
+
+  function logActivity(action, before, after) {
+    setActivity((list) => [{ id: newId(), date: todayDate, time: currentTime(), who, action, before, after }, ...list]);
+  }
+
+  function addPatient(details) {
+    const highest = Math.max(0, ...patients.map((p) => Number(p.clinicNo.slice(4))));
+    const patient = {
+      id: newId(),
+      clinicNo: `IMI-${String(highest + 1).padStart(4, "0")}`,
+      lastVisit: "",
+      balance: 0,
+      notes: "",
+      pregnancy: null,
+      timeline: [],
+      ...details,
+    };
+    setPatients((list) => [...list, patient]);
+    return patient;
+  }
+
+  function updatePatient(patient) {
+    changePatient(patient.id, () => patient);
+  }
+
+  function checkIn(patientId) {
+    if (visits.some((v) => v.patientId === patientId)) return;
+    const booking = bookings.find((b) => b.date === todayDate && b.patientId === patientId);
+    const exams = booking ? [booking.exam] : [];
+    setVisits((list) => [...list, { patientId, exams, label: "", stage: "waiting", wait: "just now", reportDone: false }]);
+    changePatient(patientId, (p) => ({
+      ...p,
+      lastVisit: todayDate,
+      timeline: [{ date: todayDate, type: "visit", title: booking ? booking.exam : "Visit", detail: "Checked in" }, ...p.timeline],
+    }));
+  }
+
+  function sendToDoctor(patientId) {
+    if (visits.some((v) => v.stage === "doctor")) return;
+    setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, stage: "doctor" } : v)));
+  }
+
+  function finishVisit(patientId) {
+    const visit = visits.find((v) => v.patientId === patientId && v.stage === "doctor");
+    if (!visit) return;
+    const examsCost = visit.exams.reduce((sum, name) => sum + (defaultPrice(name) || 0), 0);
+    setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, stage: "pay" } : v)));
+    changePatient(patientId, (p) => ({ ...p, balance: p.balance + examsCost }));
+    setLastFinished(patients.find((p) => p.id === patientId)?.name || "");
+  }
+
+  function recordPayment(patientId, { amount, consultation, method, reference, owed, exams }) {
+    const patient = patients.find((p) => p.id === patientId);
+    setPayments((list) => [
+      ...list,
+      {
+        id: newId(),
+        date: todayDate,
+        time: currentTime(),
+        patientId,
+        patient: patient.name,
+        exams: exams.length > 0 ? exams.join(" + ") : "Balance",
+        method,
+        reference,
+        amount,
+        consultation,
+        takenBy: who,
+      },
+    ]);
+    changePatient(patientId, (p) => ({
+      ...p,
+      balance: owed,
+      timeline: [
+        {
+          date: todayDate,
+          type: "payment",
+          title: `Paid ${formatDalasi(amount)}`,
+          detail: owed > 0 ? `${method} · ${formatDalasi(owed)} still owed` : method,
+        },
+        ...p.timeline,
+      ],
+    }));
+    setVisits((list) => list.map((v) => (v.patientId === patientId && v.stage === "pay" ? { ...v, stage: "done" } : v)));
+  }
+
+  function bookAppointment({ date, time, patientId, exam }) {
+    setBookings((list) => [...list, { id: newId(), date, time, patientId, exam }]);
+  }
+
+  function moveBooking(id, date, time) {
+    setBookings((list) => list.map((b) => (b.id === id ? { ...b, date, time } : b)));
+  }
+
+  function cancelBooking(id) {
+    setBookings((list) => list.filter((b) => b.id !== id));
+  }
+
+  function addExpense(expense) {
+    setExpenses((list) => [...list, { ...expense, id: newId() }]);
+  }
+
+  function editExpense(id, changes) {
+    const before = expenses.find((e) => e.id === id);
+    const after = { ...changes, id };
+    setExpenses((list) => list.map((e) => (e.id === id ? after : e)));
+    logActivity("Corrected an expense", before, after);
+  }
+
+  function deleteExpense(id) {
+    const before = expenses.find((e) => e.id === id);
+    setExpenses((list) => list.filter((e) => e.id !== id));
+    logActivity("Deleted an expense", before, null);
+  }
+
+  function closeDay(counted) {
+    setClosedDays((list) => [...list, { date: todayDate, counted, closedBy: who, time: currentTime() }]);
+  }
+
+  const value = {
+    today: todayDate,
+    patients,
+    board,
+    waitingCount,
+    lastFinished,
+    bookings,
+    payments,
+    expenses,
+    activity,
+    todayClosing,
+    addPatient,
+    updatePatient,
+    checkIn,
+    sendToDoctor,
+    finishVisit,
+    recordPayment,
+    bookAppointment,
+    moveBooking,
+    cancelBooking,
+    addExpense,
+    editExpense,
+    deleteExpense,
+    closeDay,
+  };
+
+  return <ClinicDataContext.Provider value={value}>{children}</ClinicDataContext.Provider>;
+}

@@ -10,20 +10,10 @@ import BookingForm from "./BookingForm";
 import MovingCard from "./MovingCard";
 import { bookingWindow, slotsFor, weekDays } from "./schedule";
 import { dayName } from "../../../utils/dates";
-import {
-  allPatients,
-  appointments,
-  receptionUser,
-  todayDate,
-  waitingCount,
-} from "../../../data/sampleData";
+import { todayDate } from "../../../data/sampleData";
+import { useClinicData } from "../../../store/clinicData";
 
 const range = bookingWindow(todayDate);
-
-const startingBookings = appointments.map((a) => ({
-  ...a,
-  patient: allPatients.find((p) => p.id === a.patientId),
-}));
 
 const labelFor = (date, time) => `${dayName(date)} ${date} at ${time}`;
 
@@ -33,9 +23,10 @@ function firstOpenDay(weekIndex) {
 
 export default function Appointments() {
   const [searchParams] = useSearchParams();
-  const startPatient = allPatients.find((p) => p.id === Number(searchParams.get("patient"))) || null;
+  const { patients, bookings: savedBookings, bookAppointment, moveBooking, cancelBooking } = useClinicData();
+  const startPatient = patients.find((p) => p.id === Number(searchParams.get("patient"))) || null;
+  const bookings = savedBookings.map((b) => ({ ...b, patient: patients.find((p) => p.id === b.patientId) }));
 
-  const [bookings, setBookings] = useState(startingBookings);
   const [weekIndex, setWeekIndex] = useState(0);
   const [selectedDay, setSelectedDay] = useState(firstOpenDay(0));
   const [selectedTime, setSelectedTime] = useState(null);
@@ -64,7 +55,7 @@ export default function Appointments() {
   function chooseTime(time) {
     setMessage("");
     if (moving) {
-      setBookings(bookings.map((b) => (b.id === moving.id ? { ...b, date: selectedDay, time } : b)));
+      moveBooking(moving.id, selectedDay, time);
       setMessage(`${moving.patient.name} is moved to ${labelFor(selectedDay, time)}.`);
       setMoving(null);
       return;
@@ -73,16 +64,13 @@ export default function Appointments() {
   }
 
   function book({ patient, exam }) {
-    setBookings([
-      ...bookings,
-      { id: Date.now(), date: selectedDay, time: selectedTime, patientId: patient.id, patient, exam },
-    ]);
+    bookAppointment({ date: selectedDay, time: selectedTime, patientId: patient.id, exam });
     setMessage(`${patient.name} is booked for ${labelFor(selectedDay, selectedTime)}.`);
     setSelectedTime(null);
   }
 
   function cancel(booking) {
-    setBookings(bookings.filter((b) => b.id !== booking.id));
+    cancelBooking(booking.id);
     setMessage(`The booking for ${booking.patient.name} on ${labelFor(booking.date, booking.time)} is cancelled.`);
   }
 
@@ -122,7 +110,7 @@ export default function Appointments() {
   }
 
   return (
-    <AppLayout role="reception" active="appointments" user={receptionUser} badges={{ home: waitingCount }}>
+    <AppLayout active="appointments">
       <header>
         <h1 className="m-0 text-[32px] font-bold">Appointments</h1>
         <p className="mt-1 mb-0 text-base text-muted">
