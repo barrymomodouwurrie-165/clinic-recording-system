@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import ExamChooser from "./ExamChooser";
 import { pregnancyFromLmp } from "../../../utils/pregnancy";
 
 const pronoun = (patient) => (patient.sex === "Male" ? "him" : "her");
 
-export default function NextPatientCard({ visit, patient, inRoom, today, onCallIn, onFinish }) {
+export default function NextPatientCard({ visit, patient, inRoom, today, onCallIn, onFinish, onExamsChange }) {
+  const [triedToFinish, setTriedToFinish] = useState(false);
+
   if (!visit) {
     return (
       <section className="flex flex-col gap-2 rounded-2xl border-2 border-doctor-soft bg-white p-7">
@@ -11,6 +15,15 @@ export default function NextPatientCard({ visit, patient, inRoom, today, onCallI
         <p className="m-0 text-[17px] text-muted">Reception will check in the next patient.</p>
       </section>
     );
+  }
+
+  const choosingExam = inRoom && visit.walkIn;
+  const examMissing = visit.exams.length === 0;
+
+  function finish() {
+    setTriedToFinish(true);
+    if (examMissing) return;
+    onFinish();
   }
 
   const pregnancy = patient.pregnancy ? pregnancyFromLmp(patient.pregnancy.lmp, today) : null;
@@ -35,9 +48,11 @@ export default function NextPatientCard({ visit, patient, inRoom, today, onCallI
       </div>
 
       <div className="flex flex-wrap gap-3 text-[17px]">
-        <span className={`rounded-xl px-4 py-2 font-bold ${inRoom ? "bg-white/15" : "bg-doctor-soft text-doctor-dark"}`}>
-          {visit.exam}
-        </span>
+        {!choosingExam && (
+          <span className={`rounded-xl px-4 py-2 font-bold ${inRoom ? "bg-white/15" : "bg-doctor-soft text-doctor-dark"}`}>
+            {examMissing ? "Walk-in — you choose the exam" : visit.exam}
+          </span>
+        )}
         {pregnancy && (
           <span className={`rounded-xl px-4 py-2 font-semibold ${inRoom ? "bg-white/15" : "bg-doctor-soft text-doctor-dark"}`}>
             {pregnancy.weeks} weeks {pregnancy.days} days pregnant
@@ -55,11 +70,19 @@ export default function NextPatientCard({ visit, patient, inRoom, today, onCallI
         </div>
       )}
 
+      {choosingExam && (
+        <ExamChooser
+          chosen={visit.exams}
+          onChange={onExamsChange}
+          error={triedToFinish && examMissing ? "Choose the exam before sending to reception." : ""}
+        />
+      )}
+
       <div className="flex flex-wrap gap-3">
         {inRoom ? (
           <button
             type="button"
-            onClick={onFinish}
+            onClick={finish}
             className="min-h-16 flex-[2_1_280px] cursor-pointer rounded-xl bg-white px-6 text-xl font-bold text-doctor hover:bg-doctor-soft"
           >
             Finished — send to reception to pay

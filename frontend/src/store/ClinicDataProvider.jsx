@@ -83,7 +83,7 @@ export default function ClinicDataProvider({ children }) {
     if (visits.some((v) => v.patientId === patientId)) return;
     const booking = bookings.find((b) => b.date === todayDate && b.patientId === patientId);
     const exams = booking ? [booking.exam] : [];
-    setVisits((list) => [...list, { patientId, exams, label: "", stage: "waiting", wait: "just now", reportDone: false }]);
+    setVisits((list) => [...list, { patientId, exams, label: "", stage: "waiting", wait: "just now", reportDone: false, walkIn: !booking }]);
     changePatient(patientId, (p) => ({
       ...p,
       lastVisit: todayDate,
@@ -96,9 +96,13 @@ export default function ClinicDataProvider({ children }) {
     setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, stage: "doctor" } : v)));
   }
 
+  function setVisitExams(patientId, exams) {
+    setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, exams, label: "" } : v)));
+  }
+
   function finishVisit(patientId) {
     const visit = visits.find((v) => v.patientId === patientId && v.stage === "doctor");
-    if (!visit) return;
+    if (!visit || visit.exams.length === 0) return;
     const examsCost = visit.exams.reduce((sum, name) => sum + (defaultPrice(name) || 0), 0);
     setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, stage: "pay" } : v)));
     changePatient(patientId, (p) => ({ ...p, balance: p.balance + examsCost }));
@@ -188,6 +192,7 @@ export default function ClinicDataProvider({ children }) {
     checkIn,
     sendToDoctor,
     finishVisit,
+    setVisitExams,
     recordPayment,
     bookAppointment,
     moveBooking,

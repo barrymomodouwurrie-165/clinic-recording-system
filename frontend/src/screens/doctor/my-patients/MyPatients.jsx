@@ -6,7 +6,7 @@ import { today } from "../../../data/sampleData";
 import { useClinicData } from "../../../store/clinicData";
 
 export default function MyPatients() {
-  const { board, patients, sendToDoctor, finishVisit, today: todayDate } = useClinicData();
+  const { board, patients, sendToDoctor, finishVisit, setVisitExams, today: todayDate } = useClinicData();
 
   const inStage = (stage) => board.filter((p) => p.stage === stage);
   const withDoctor = inStage("doctor")[0];
@@ -26,12 +26,14 @@ export default function MyPatients() {
       </header>
 
       <NextPatientCard
+        key={current ? `${current.id}-${current.stage}` : "none"}
         visit={current}
         patient={current ? details(current.id) : null}
         inRoom={Boolean(withDoctor)}
         today={todayDate}
         onCallIn={() => sendToDoctor(current.id)}
         onFinish={() => finishVisit(current.id)}
+        onExamsChange={(exams) => setVisitExams(current.id, exams)}
       />
 
       <div className="flex flex-wrap items-start gap-5">

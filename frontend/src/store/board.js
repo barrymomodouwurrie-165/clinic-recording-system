@@ -16,11 +16,12 @@ export function buildBoard(patients, visits, bookings, today) {
   const checkedIn = visits.map((v) => ({
     id: v.patientId,
     name: nameOf(v.patientId),
-    exam: v.label || v.exams.join(" + ") || "Exam not chosen yet",
+    exam: v.label || v.exams.join(" + ") || "Walk-in — the doctor will choose the exam",
     exams: v.exams,
     wait: v.wait,
     stage: v.stage,
     reportDone: v.reportDone,
+    walkIn: Boolean(v.walkIn),
     due: balanceOf(v.patientId),
   }));
 
