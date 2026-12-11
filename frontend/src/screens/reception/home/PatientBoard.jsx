@@ -49,7 +49,7 @@ export default function PatientBoard({ coming, waiting, withDoctor, readyToPay, 
         <BoardColumn number={4} title="Ready to pay" tone="teal">
           {readyToPay.map((p) => (
             <PatientCard key={p.id} name={p.name} right={p.due} rightClass="text-owed" exam={p.exam}>
-              <Link to="/payment" className={bigButton}>
+              <Link to={`/payment/${p.id}`} className={bigButton}>
                 Take payment
               </Link>
             </PatientCard>

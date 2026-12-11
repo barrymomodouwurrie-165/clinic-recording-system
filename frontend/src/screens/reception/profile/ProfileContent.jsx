@@ -29,7 +29,7 @@ export default function ProfileContent({ initialPatient, today }) {
           ) : (
             <DetailsCard patient={patient} onEdit={() => setEditing(true)} />
           )}
-          <BalanceCard balance={patient.balance} />
+          <BalanceCard patientId={patient.id} balance={patient.balance} />
           {patient.pregnancy && <PregnancyCard pregnancy={patient.pregnancy} today={today} />}
         </div>
         <div className="min-w-0 flex-[2_1_400px]">

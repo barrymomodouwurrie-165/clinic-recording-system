@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Card from "../../../components/Card";
 import { formatDalasi } from "../../../utils/money";
 
-export default function BalanceCard({ balance }) {
+export default function BalanceCard({ patientId, balance }) {
   if (balance <= 0) {
     return (
       <Card title="Balance">
@@ -17,7 +17,7 @@ export default function BalanceCard({ balance }) {
         Owes <strong className="text-[26px] text-owed">{formatDalasi(balance)}</strong>
       </div>
       <Link
-        to="/payment"
+        to={`/payment/${patientId}`}
         className="flex min-h-13 items-center justify-center rounded-xl bg-teal text-base font-bold text-white no-underline hover:bg-teal-dark"
       >
         Take payment

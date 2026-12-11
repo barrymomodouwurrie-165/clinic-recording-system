@@ -9,12 +9,12 @@ export const staffAccounts = [
 ];
 
 export const todayPatients = [
-  { id: 1, name: "Ndey Faal", time: "2:30pm", exam: "ABD Pelvic Scan", stage: "coming" },
-  { id: 2, name: "Sainabou Drammeh", time: "3:00pm", exam: "TVS", stage: "coming" },
-  { id: 3, name: "Haddy Njie", exam: "Soft Tissue Scan", wait: "11 min", stage: "waiting" },
-  { id: 4, name: "Binta Jammeh", exam: "Umbilical Artery Doppler", wait: "6 min", stage: "waiting" },
-  { id: 5, name: "Mariama Jallow", exam: "ABD Pelvic Scan + UA Doppler", due: "D3,300", stage: "pay" },
-  { id: 6, name: "Kaddy Bah", exam: "Balance from this morning", due: "D1,300", stage: "pay" },
+  { id: 1, name: "Ndey Faal", time: "2:30pm", exam: "ABD Pelvic Scan", exams: ["ABD Pelvic Scan"], stage: "coming" },
+  { id: 2, name: "Sainabou Drammeh", time: "3:00pm", exam: "Trans Vaginal Scan (TVS)", exams: ["Trans Vaginal Scan (TVS)"], stage: "coming" },
+  { id: 3, name: "Haddy Njie", exam: "Soft Tissue Scan", exams: ["Soft Tissue Scan"], wait: "11 min", stage: "waiting" },
+  { id: 4, name: "Binta Jammeh", exam: "Umbilical Artery Doppler", exams: ["Umbilical Artery Doppler"], wait: "6 min", stage: "waiting" },
+  { id: 5, name: "Mariama Jallow", exam: "ABD Pelvic Scan + UA Doppler", exams: ["ABD Pelvic Scan", "Umbilical Artery Doppler"], due: "D3,500", stage: "pay" },
+  { id: 6, name: "Kaddy Bah", exam: "Balance from this morning", exams: [], due: "D1,300", stage: "pay" },
 ];
 
 export const waitingCount = todayPatients.filter((p) => p.stage === "waiting").length;
@@ -27,7 +27,7 @@ export const allPatients = [
     sex: "Female", age: 31, area: "Bakau", nationality: "Gambia", escort: "", balance: 0, notes: "",
     pregnancy: { lmp: "20/08/2026", gravida: 1, para: 0 },
     timeline: [
-      { date: "16/11/2026", type: "payment", title: "Paid D800", detail: "Cash" },
+      { date: "16/11/2026", type: "payment", title: "Paid D1,000", detail: "Cash" },
       { date: "16/11/2026", type: "report", title: "ABD Pelvic Scan report", detail: "Early pregnancy, single live fetus" },
       { date: "16/11/2026", type: "visit", title: "ABD Pelvic Scan", detail: "First visit" },
     ],
@@ -58,23 +58,23 @@ export const allPatients = [
     pregnancy: { lmp: "02/05/2026", gravida: 2, para: 1 },
     timeline: [
       { date: "07/12/2026", type: "visit", title: "Umbilical Artery Doppler", detail: "Waiting for doctor" },
-      { date: "03/10/2026", type: "payment", title: "Paid D800", detail: "Cash" },
+      { date: "03/10/2026", type: "payment", title: "Paid D1,000", detail: "Cash" },
       { date: "03/10/2026", type: "report", title: "ABD Pelvic Scan report", detail: "Single live fetus, 22 weeks" },
       { date: "03/10/2026", type: "visit", title: "ABD Pelvic Scan", detail: "" },
     ],
   },
   {
     id: 5, clinicNo: "IMI-0056", name: "Mariama Jallow", phone: "+220 7781234", lastVisit: "07/12/2026",
-    sex: "Female", age: 29, area: "Brikama", nationality: "Gambia", escort: "Lamin Jallow (husband)", balance: 3300,
+    sex: "Female", age: 29, area: "Brikama", nationality: "Gambia", escort: "Lamin Jallow (husband)", balance: 3500,
     notes: "Allergic to penicillin.",
     pregnancy: { lmp: "10/06/2026", gravida: 3, para: 2 },
     timeline: [
       { date: "07/12/2026", type: "report", title: "ABD Pelvic Scan + UA Doppler report", detail: "Normal blood flow, baby growing well" },
-      { date: "07/12/2026", type: "visit", title: "ABD Pelvic Scan + Umbilical Artery Doppler", detail: "Ready to pay D3,300" },
-      { date: "12/10/2026", type: "payment", title: "Paid D800", detail: "Cash" },
+      { date: "07/12/2026", type: "visit", title: "ABD Pelvic Scan + Umbilical Artery Doppler", detail: "Ready to pay D3,500" },
+      { date: "12/10/2026", type: "payment", title: "Paid D1,000", detail: "Cash" },
       { date: "12/10/2026", type: "report", title: "ABD Pelvic Scan report", detail: "Single live fetus, 17 weeks" },
       { date: "12/10/2026", type: "visit", title: "ABD Pelvic Scan", detail: "" },
-      { date: "17/08/2026", type: "payment", title: "Paid D800", detail: "Wave" },
+      { date: "17/08/2026", type: "payment", title: "Paid D3,500", detail: "Wave" },
       { date: "17/08/2026", type: "report", title: "TVS report", detail: "Early pregnancy confirmed" },
       { date: "17/08/2026", type: "visit", title: "TVS", detail: "First visit" },
     ],
@@ -94,7 +94,7 @@ export const allPatients = [
     sex: "Female", age: 38, area: "Kanifing", nationality: "Gambia", escort: "", balance: 0, notes: "",
     pregnancy: null,
     timeline: [
-      { date: "24/11/2026", type: "payment", title: "Paid D800", detail: "Bank" },
+      { date: "24/11/2026", type: "payment", title: "Paid D1,000", detail: "Bank" },
       { date: "24/11/2026", type: "visit", title: "ABD Pelvic Scan", detail: "" },
     ],
   },
@@ -121,7 +121,7 @@ export const allPatients = [
     sex: "Female", age: 30, area: "Brusubi", nationality: "Gambia", escort: "", balance: 0, notes: "",
     pregnancy: null,
     timeline: [
-      { date: "05/12/2026", type: "payment", title: "Paid D800", detail: "Wave" },
+      { date: "05/12/2026", type: "payment", title: "Paid D1,000", detail: "Wave" },
       { date: "05/12/2026", type: "visit", title: "ABD Pelvic Scan", detail: "" },
     ],
   },
