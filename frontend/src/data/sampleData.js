@@ -131,6 +131,17 @@ export const lastFinishedPatient = "Mariama Jallow";
 
 export const todayTotals = { paidPatients: 5, collected: "D7,600" };
 
+export const appointments = [
+  { id: 1, date: "07/12/2026", time: "2:30pm", patientId: 1, exam: "ABD Pelvic Scan" },
+  { id: 2, date: "07/12/2026", time: "3:00pm", patientId: 2, exam: "Trans Vaginal Scan (TVS)" },
+  { id: 3, date: "08/12/2026", time: "3:30pm", patientId: 7, exam: "ABD Pelvic Scan" },
+  { id: 4, date: "08/12/2026", time: "5:00pm", patientId: 9, exam: "ABD Pelvic Scan" },
+  { id: 5, date: "09/12/2026", time: "2:30pm", patientId: 4, exam: "Umbilical Artery Doppler" },
+  { id: 6, date: "10/12/2026", time: "4:00pm", patientId: 8, exam: "Soft Tissue Scan" },
+  { id: 7, date: "11/12/2026", time: "3:00pm", patientId: 10, exam: "Breast Scan" },
+  { id: 8, date: "11/12/2026", time: "6:30pm", patientId: 3, exam: "Thyroid Scan" },
+];
+
 export const todayExpenses = [
   { id: 1, description: "Fuel for the generator", category: "Fuel", amount: 500, paidBy: "Amie" },
   { id: 2, description: "Cleaning supplies", category: "Cleaning", amount: 250, paidBy: "Amie" },

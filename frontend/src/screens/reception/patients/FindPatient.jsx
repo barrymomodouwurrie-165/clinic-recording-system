@@ -5,14 +5,7 @@ import SearchBox from "./SearchBox";
 import PatientResultCard from "./PatientResultCard";
 import { allPatients, receptionUser, waitingCount } from "../../../data/sampleData";
 import { parseDate } from "../../../utils/dates";
-
-function matches(patient, search) {
-  const text = search.trim().toLowerCase();
-  const digits = text.replace(/\D/g, "");
-  if (patient.name.toLowerCase().includes(text)) return true;
-  if (patient.clinicNo.toLowerCase().includes(text)) return true;
-  return digits.length > 0 && patient.phone.replace(/\D/g, "").includes(digits);
-}
+import { matchesPatient } from "../../../utils/patientSearch";
 
 const recentPatients = [...allPatients]
   .sort((a, b) => parseDate(b.lastVisit) - parseDate(a.lastVisit))
@@ -23,7 +16,7 @@ export default function FindPatient() {
   const [checkedIn, setCheckedIn] = useState([]);
 
   const hasSearch = search.trim().length > 0;
-  const results = hasSearch ? allPatients.filter((p) => matches(p, search)) : recentPatients;
+  const results = hasSearch ? allPatients.filter((p) => matchesPatient(p, search)) : recentPatients;
   const title = hasSearch
     ? `${results.length} ${results.length === 1 ? "patient" : "patients"} found`
     : "Recent patients";

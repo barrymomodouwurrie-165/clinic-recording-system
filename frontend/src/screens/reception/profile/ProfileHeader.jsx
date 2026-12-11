@@ -17,7 +17,7 @@ export default function ProfileHeader({ patient }) {
 
       <div className="flex flex-wrap gap-3">
         <Link
-          to="/appointments"
+          to={`/appointments?patient=${patient.id}`}
           className="flex min-h-13 items-center rounded-xl bg-teal px-6 text-[17px] font-bold text-white no-underline hover:bg-teal-dark"
         >
           Book appointment

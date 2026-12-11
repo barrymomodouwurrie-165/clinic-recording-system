@@ -6,6 +6,7 @@ import NewPatient from "./screens/reception/new-patient/NewPatient";
 import PatientProfile from "./screens/reception/profile/PatientProfile";
 import TakePayment from "./screens/reception/payment/TakePayment";
 import MoneyToday from "./screens/reception/money/MoneyToday";
+import Appointments from "./screens/reception/appointments/Appointments";
 import NotBuiltYet from "./screens/NotBuiltYet";
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <Route path="/patients/:id" element={<PatientProfile />} />
         <Route path="/payment/:id" element={<TakePayment />} />
         <Route path="/money-today" element={<MoneyToday />} />
+        <Route path="/appointments" element={<Appointments />} />
 
         <Route path="*" element={<NotBuiltYet />} />
       </Routes>
