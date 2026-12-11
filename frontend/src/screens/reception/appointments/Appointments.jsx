@@ -8,7 +8,8 @@ import DayButtons from "./DayButtons";
 import TimeSlots from "./TimeSlots";
 import BookingForm from "./BookingForm";
 import MovingCard from "./MovingCard";
-import { bookingWindow, dayName, slotsFor, weekDays } from "./schedule";
+import { bookingWindow, slotsFor, weekDays } from "./schedule";
+import { dayName } from "../../../utils/dates";
 import {
   allPatients,
   appointments,

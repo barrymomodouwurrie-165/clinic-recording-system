@@ -1,5 +1,8 @@
 const DAY = 24 * 60 * 60 * 1000;
 
+export const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const FULL_DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
 export function parseDate(ddmmyyyy) {
   const [day, month, year] = ddmmyyyy.split("/").map(Number);
   return new Date(Date.UTC(year, month - 1, day));
@@ -9,6 +12,24 @@ export function formatDate(date) {
   const day = String(date.getUTCDate()).padStart(2, "0");
   const month = String(date.getUTCMonth() + 1).padStart(2, "0");
   return `${day}/${month}/${date.getUTCFullYear()}`;
+}
+
+export function isValidDate(text) {
+  if (!/^\d{2}\/\d{2}\/\d{4}$/.test(text)) return false;
+  return formatDate(parseDate(text)) === text;
+}
+
+export function dayName(ddmmyyyy) {
+  return DAY_NAMES[parseDate(ddmmyyyy).getUTCDay()];
+}
+
+export function fullDayName(ddmmyyyy) {
+  return FULL_DAY_NAMES[parseDate(ddmmyyyy).getUTCDay()];
+}
+
+export function currentDate() {
+  const now = new Date();
+  return formatDate(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
 }
 
 export function addDays(date, days) {

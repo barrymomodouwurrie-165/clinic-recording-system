@@ -1,4 +1,4 @@
-export default function SelectField({ id, label, options, value, onChange, placeholder }) {
+export default function SelectField({ id, label, options, value, onChange, placeholder, error }) {
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-base font-semibold">
@@ -8,7 +8,10 @@ export default function SelectField({ id, label, options, value, onChange, place
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-13 cursor-pointer rounded-xl border-2 border-line bg-white px-4 text-[17px] text-ink outline-none focus:border-teal"
+        aria-invalid={error ? true : undefined}
+        className={`min-h-13 cursor-pointer rounded-xl border-2 bg-white px-4 text-[17px] text-ink outline-none focus:border-teal ${
+          error ? "border-owed" : "border-line"
+        }`}
       >
         {placeholder && <option value="">{placeholder}</option>}
         {options.map((option) => (
@@ -17,6 +20,7 @@ export default function SelectField({ id, label, options, value, onChange, place
           </option>
         ))}
       </select>
+      {error && <div className="text-[15px] font-semibold text-owed">{error}</div>}
     </div>
   );
 }

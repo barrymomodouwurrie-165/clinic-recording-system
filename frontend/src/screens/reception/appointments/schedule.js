@@ -1,6 +1,5 @@
-import { addDays, addMonths, daysBetween, formatDate, parseDate } from "../../../utils/dates";
+import { DAY_NAMES, addDays, addMonths, daysBetween, formatDate, parseDate } from "../../../utils/dates";
 
-const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const SLOT_MINUTES = 30;
 
 function timeLabel(minutes) {
@@ -22,10 +21,6 @@ export function slotsFor(date) {
   const day = parseDate(date).getUTCDay();
   if (day === 0) return [];
   return day === 6 ? saturdaySlots : weekdaySlots;
-}
-
-export function dayName(date) {
-  return DAY_NAMES[parseDate(date).getUTCDay()];
 }
 
 export function bookingWindow(today) {

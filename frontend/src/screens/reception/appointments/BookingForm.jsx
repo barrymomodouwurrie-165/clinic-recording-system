@@ -27,17 +27,15 @@ export default function BookingForm({ dayLabel, time, startPatient, onBook, onCa
         error={triedToBook && !patient ? "Choose a patient." : ""}
       />
 
-      <div className="flex flex-col gap-1.5">
-        <SelectField
-          id="booking-exam"
-          label="Exam"
-          placeholder="Choose an exam"
-          options={exams.map((e) => e.name)}
-          value={exam}
-          onChange={setExam}
-        />
-        {triedToBook && !exam && <div className="text-[15px] font-semibold text-owed">Choose an exam.</div>}
-      </div>
+      <SelectField
+        id="booking-exam"
+        label="Exam"
+        placeholder="Choose an exam"
+        options={exams.map((e) => e.name)}
+        value={exam}
+        onChange={setExam}
+        error={triedToBook && !exam ? "Choose an exam." : ""}
+      />
 
       <div className="flex flex-wrap gap-3 pt-1">
         <button
