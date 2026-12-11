@@ -9,7 +9,7 @@ const types = {
   payment: { label: "Payment", dot: "bg-amber", chip: "bg-amber-soft text-amber-dark" },
 };
 
-export default function Timeline({ items }) {
+export default function Timeline({ items, title = "Visits, reports and payments" }) {
   const [showAll, setShowAll] = useState(false);
   const hasMore = items.length > RECENT_COUNT;
   const shown = showAll ? items : items.slice(0, RECENT_COUNT);
@@ -25,7 +25,7 @@ export default function Timeline({ items }) {
   );
 
   return (
-    <Card title="Visits, reports and payments" action={toggle}>
+    <Card title={title} action={toggle}>
       {items.length === 0 && <div className="text-base text-muted">Nothing yet.</div>}
       <ol className="m-0 flex list-none flex-col p-0">
         {shown.map((item, i) => {

@@ -39,6 +39,7 @@ export const allPatients = [
     id: 1, clinicNo: "IMI-0142", name: "Ndey Faal", phone: "+220 3456789", lastVisit: daysAgo(21),
     sex: "Female", age: 31, area: "Bakau", nationality: "Gambia", escort: "", balance: 0, notes: "",
     pregnancy: { lmp: daysAgo(109), gravida: 1, para: 0 },
+    vitals: [{ date: daysAgo(21), systolic: 112, diastolic: 72, weight: 61, pulse: 78 }],
     timeline: [
       { date: daysAgo(21), type: "payment", title: "Paid D1,000", detail: "Cash" },
       { date: daysAgo(21), type: "report", title: "ABD Pelvic Scan report", detail: "Early pregnancy, single live fetus" },
@@ -49,6 +50,7 @@ export const allPatients = [
     id: 2, clinicNo: "IMI-0187", name: "Sainabou Drammeh", phone: "+220 7012345", lastVisit: daysAgo(5),
     sex: "Female", age: 27, area: "Serekunda", nationality: "Gambia", escort: "", balance: 0, notes: "",
     pregnancy: null,
+    vitals: [{ date: daysAgo(5), systolic: 118, diastolic: 76, weight: 58, pulse: 74 }],
     timeline: [
       { date: daysAgo(5), type: "visit", title: "Consultation", detail: `Booked TVS for ${todayDate}` },
     ],
@@ -58,6 +60,10 @@ export const allPatients = [
     sex: "Female", age: 45, area: "Brikama", nationality: "Gambia", escort: "Ousman Njie (son)", balance: 0,
     notes: "Diabetic. Allergic to latex.",
     pregnancy: null,
+    vitals: [
+      { date: daysAgo(84), systolic: 138, diastolic: 88, weight: 79, pulse: 82 },
+      { date: todayDate, systolic: 132, diastolic: 85, weight: 77, pulse: 80 },
+    ],
     timeline: [
       { date: todayDate, type: "visit", title: "Soft Tissue Scan", detail: "Waiting for doctor" },
       { date: daysAgo(84), type: "payment", title: "Paid D1,500", detail: "Wave" },
@@ -69,6 +75,10 @@ export const allPatients = [
     id: 4, clinicNo: "IMI-0203", name: "Binta Jammeh", phone: "+220 2234567", lastVisit: todayDate,
     sex: "Female", age: 24, area: "Lamin", nationality: "Senegal", escort: "Awa Jammeh (sister)", balance: 0, notes: "",
     pregnancy: { lmp: daysAgo(219), gravida: 2, para: 1 },
+    vitals: [
+      { date: daysAgo(65), systolic: 108, diastolic: 70, weight: 63, pulse: 84 },
+      { date: todayDate, systolic: 114, diastolic: 74, weight: 68, pulse: 88 },
+    ],
     timeline: [
       { date: todayDate, type: "visit", title: "Umbilical Artery Doppler", detail: "Waiting for doctor" },
       { date: daysAgo(65), type: "payment", title: "Paid D1,000", detail: "Cash" },
@@ -81,6 +91,11 @@ export const allPatients = [
     sex: "Female", age: 29, area: "Brikama", nationality: "Gambia", escort: "Lamin Jallow (husband)", balance: 3500,
     notes: "Allergic to penicillin.",
     pregnancy: { lmp: daysAgo(180), gravida: 3, para: 2 },
+    vitals: [
+      { date: daysAgo(112), systolic: 110, diastolic: 70, weight: 64, pulse: 76 },
+      { date: daysAgo(56), systolic: 116, diastolic: 74, weight: 67, pulse: 80 },
+      { date: todayDate, systolic: 124, diastolic: 80, weight: 71, pulse: 84 },
+    ],
     timeline: [
       { date: todayDate, type: "report", title: "ABD Pelvic Scan + UA Doppler report", detail: "Normal blood flow, baby growing well" },
       { date: todayDate, type: "visit", title: "ABD Pelvic Scan + Umbilical Artery Doppler", detail: "Ready to pay D3,500" },
@@ -96,6 +111,7 @@ export const allPatients = [
     id: 6, clinicNo: "IMI-0121", name: "Kaddy Bah", phone: "+220 6612345", lastVisit: todayDate,
     sex: "Female", age: 33, area: "Banjul", nationality: "Gambia", escort: "", balance: 1300, notes: "",
     pregnancy: { lmp: daysAgo(236), gravida: 4, para: 3 },
+    vitals: [{ date: todayDate, systolic: 120, diastolic: 78, weight: 70, pulse: 86 }],
     timeline: [
       { date: todayDate, type: "payment", title: "Paid D1,200", detail: "Wave · D1,300 still owed" },
       { date: todayDate, type: "report", title: "Umbilical Artery Doppler report", detail: "Normal blood flow" },
@@ -106,6 +122,7 @@ export const allPatients = [
     id: 7, clinicNo: "IMI-0215", name: "Fatou Ceesay", phone: "+220 3398765", lastVisit: daysAgo(13),
     sex: "Female", age: 38, area: "Kanifing", nationality: "Gambia", escort: "", balance: 0, notes: "",
     pregnancy: null,
+    vitals: [],
     timeline: [
       { date: daysAgo(13), type: "payment", title: "Paid D1,000", detail: "Bank" },
       { date: daysAgo(13), type: "visit", title: "ABD Pelvic Scan", detail: "" },
@@ -115,6 +132,7 @@ export const allPatients = [
     id: 8, clinicNo: "IMI-0077", name: "Isatou Touray", phone: "+220 7654321", lastVisit: daysAgo(49),
     sex: "Female", age: 52, area: "Bakau", nationality: "Gambia", escort: "", balance: 0, notes: "",
     pregnancy: null,
+    vitals: [],
     timeline: [
       { date: daysAgo(49), type: "payment", title: "Paid D1,500", detail: "Cash" },
       { date: daysAgo(49), type: "visit", title: "Soft Tissue Scan", detail: "" },
@@ -124,6 +142,7 @@ export const allPatients = [
     id: 9, clinicNo: "IMI-0164", name: "Awa Sowe", phone: "+220 5087654", lastVisit: daysAgo(9),
     sex: "Female", age: 22, area: "Serekunda", nationality: "Guinea", escort: "", balance: 500, notes: "",
     pregnancy: { lmp: daysAgo(97), gravida: 1, para: 0 },
+    vitals: [{ date: daysAgo(9), systolic: 106, diastolic: 68, weight: 55, pulse: 80 }],
     timeline: [
       { date: daysAgo(9), type: "payment", title: "Paid D300", detail: "Cash · D500 still owed" },
       { date: daysAgo(9), type: "visit", title: "ABD Pelvic Scan", detail: "" },
@@ -133,6 +152,7 @@ export const allPatients = [
     id: 10, clinicNo: "IMI-0231", name: "Fatou Jallow", phone: "+220 2109876", lastVisit: daysAgo(2),
     sex: "Female", age: 30, area: "Brusubi", nationality: "Gambia", escort: "", balance: 0, notes: "",
     pregnancy: null,
+    vitals: [],
     timeline: [
       { date: daysAgo(2), type: "payment", title: "Paid D1,000", detail: "Wave" },
       { date: daysAgo(2), type: "visit", title: "ABD Pelvic Scan", detail: "" },

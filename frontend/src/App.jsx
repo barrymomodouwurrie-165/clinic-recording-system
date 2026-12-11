@@ -12,6 +12,7 @@ import MoneyToday from "./screens/reception/money/MoneyToday";
 import Appointments from "./screens/reception/appointments/Appointments";
 import ReceptionExpenses from "./screens/reception/expenses/ReceptionExpenses";
 import MyPatients from "./screens/doctor/my-patients/MyPatients";
+import PatientHistory from "./screens/doctor/history/PatientHistory";
 import NotBuiltYet from "./screens/NotBuiltYet";
 
 const frontDesk = ["reception", "admin"];
@@ -32,6 +33,7 @@ function App() {
             <Route path="/reception" element={only(frontDesk, <ReceptionHome />)} />
             <Route path="/patients" element={only(everyone, <FindPatient />)} />
             <Route path="/patients/new" element={only(frontDesk, <NewPatient />)} />
+            <Route path="/patients/:id/history" element={only(everyone, <PatientHistory />)} />
             <Route path="/patients/:id" element={only(everyone, <PatientProfile />)} />
             <Route path="/payment/:id" element={only(frontDesk, <TakePayment />)} />
             <Route path="/money-today" element={only(frontDesk, <MoneyToday />)} />

@@ -44,6 +44,7 @@ export default function FindPatient() {
                 patient={p}
                 stage={stageOf(p.id)}
                 canCheckIn={user.role !== "doctor"}
+                profileLink={user.role === "doctor" ? `/patients/${p.id}/history` : `/patients/${p.id}`}
                 onCheckIn={checkIn}
               />
             ))}

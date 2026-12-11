@@ -69,6 +69,7 @@ export default function ClinicDataProvider({ children }) {
       notes: "",
       pregnancy: null,
       timeline: [],
+      vitals: [],
       ...details,
     };
     setPatients((list) => [...list, patient]);

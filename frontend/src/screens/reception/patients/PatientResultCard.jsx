@@ -7,7 +7,7 @@ const stageText = {
   done: "Seen today",
 };
 
-export default function PatientResultCard({ patient, stage, canCheckIn, onCheckIn }) {
+export default function PatientResultCard({ patient, stage, canCheckIn, onCheckIn, profileLink }) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line-soft bg-white p-[18px] shadow-[0_1px_2px_rgba(20,32,29,0.08)]">
       <div className="flex items-start justify-between gap-2">
@@ -38,7 +38,7 @@ export default function PatientResultCard({ patient, stage, canCheckIn, onCheckI
       )}
 
       <Link
-        to={`/patients/${patient.id}`}
+        to={profileLink}
         className="flex min-h-11 items-center justify-center rounded-xl border-2 border-line text-base font-semibold text-teal no-underline hover:border-teal"
       >
         See profile
