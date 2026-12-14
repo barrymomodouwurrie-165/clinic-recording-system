@@ -60,7 +60,7 @@ export default function FindPatient() {
           </div>
           <Link
             to="/patients/new"
-            className="flex min-h-[52px] items-center rounded-xl bg-teal px-6 text-base font-bold text-white no-underline hover:bg-teal-dark"
+            className="flex min-h-13 items-center rounded-xl bg-teal px-6 text-base font-bold text-white no-underline hover:bg-teal-dark"
           >
             New patient
           </Link>

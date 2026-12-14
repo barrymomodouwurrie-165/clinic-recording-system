@@ -4,7 +4,7 @@ import { formatDalasi } from "../../../utils/money";
 import PatientCard from "./PatientCard";
 
 const bigButton =
-  "flex min-h-[52px] cursor-pointer items-center justify-center rounded-xl bg-teal px-3.5 text-base font-bold text-white no-underline hover:bg-teal-dark";
+  "flex min-h-13 cursor-pointer items-center justify-center rounded-xl bg-teal px-3.5 text-base font-bold text-white no-underline hover:bg-teal-dark";
 
 export default function PatientBoard({ coming, waiting, withDoctor, readyToPay, onCheckIn, readOnly = false }) {
   return (

@@ -17,7 +17,7 @@ export default function QuickActions() {
         <Link
           key={a.label}
           to={a.to}
-          className={`flex min-h-24 items-center gap-4 rounded-2xl px-[22px] no-underline ${
+          className={`flex min-h-24 items-center gap-4 rounded-2xl px-5.5 no-underline ${
             a.main
               ? "bg-teal text-white hover:bg-teal-dark"
               : "border-2 border-line bg-white text-ink hover:border-teal"

@@ -9,7 +9,7 @@ const stageText = {
 
 export default function PatientResultCard({ patient, stage, canCheckIn, onCheckIn, profileLink }) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-line-soft bg-white p-[18px] shadow-[0_1px_2px_rgba(20,32,29,0.08)]">
+    <div className="flex flex-col gap-3 rounded-2xl border border-line-soft bg-white p-4.5 shadow-[0_1px_2px_rgba(20,32,29,0.08)]">
       <div className="flex items-start justify-between gap-2">
         <strong className="text-[19px]">{patient.name}</strong>
         <span className="rounded-lg bg-grey-soft px-2 py-0.5 text-sm font-semibold text-muted">
@@ -23,7 +23,7 @@ export default function PatientResultCard({ patient, stage, canCheckIn, onCheckI
       </div>
 
       {stage && (
-        <div className="flex min-h-[52px] items-center justify-center rounded-xl bg-amber-soft text-base font-bold text-amber-dark">
+        <div className="flex min-h-13 items-center justify-center rounded-xl bg-amber-soft text-base font-bold text-amber-dark">
           {stageText[stage]}
         </div>
       )}
@@ -31,7 +31,7 @@ export default function PatientResultCard({ patient, stage, canCheckIn, onCheckI
         <button
           type="button"
           onClick={() => onCheckIn(patient.id)}
-          className="min-h-[52px] cursor-pointer rounded-xl bg-teal text-base font-bold text-white hover:bg-teal-dark"
+          className="min-h-13 cursor-pointer rounded-xl bg-teal text-base font-bold text-white hover:bg-teal-dark"
         >
           Check in
         </button>

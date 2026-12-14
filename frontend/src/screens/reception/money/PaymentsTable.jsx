@@ -5,7 +5,7 @@ export default function PaymentsTable({ payments }) {
   return (
     <Card title="Today's payments">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] border-collapse text-left text-base">
+        <table className="w-full min-w-180 border-collapse text-left text-base">
           <thead>
             <tr className="border-b-2 border-line-soft text-[15px] text-muted">
               <th className="py-2.5 pr-3 font-semibold">Time</th>

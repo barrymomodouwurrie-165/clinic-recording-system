@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 const boxClass =
-  "flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-line-soft bg-white px-[22px] py-[18px] text-ink no-underline";
+  "flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-line-soft bg-white px-5.5 py-4.5 text-ink no-underline";
 
 export default function TodaySummary({ paidPatients, collected, linked = true }) {
   const content = (

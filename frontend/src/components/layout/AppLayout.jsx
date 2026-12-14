@@ -9,10 +9,10 @@ export default function AppLayout({ active, children }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-page lg:flex-row">
-      <aside className="w-full lg:w-[232px] lg:shrink-0 print:hidden">
+      <aside className="w-full lg:w-58 lg:shrink-0 print:hidden">
         <Sidebar role={user.role} active={active} user={user.name} badges={badges} />
       </aside>
-      <main className="flex min-w-0 flex-1 flex-col gap-[22px] px-5 py-6 sm:px-8 sm:py-7">
+      <main className="flex min-w-0 flex-1 flex-col gap-5.5 px-5 py-6 sm:px-8 sm:py-7">
         {children}
       </main>
     </div>

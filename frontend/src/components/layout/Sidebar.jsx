@@ -39,7 +39,7 @@ export default function Sidebar({ role, active, user, badges = {} }) {
               <Link
                 to={item.to}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-[54px] items-center gap-3.5 rounded-xl px-3.5 text-[17px] no-underline ${
+                className={`flex min-h-13.5 items-center gap-3.5 rounded-xl px-3.5 text-[17px] no-underline ${
                   isActive
                     ? "bg-white font-bold text-menu"
                     : "font-medium text-menu-text hover:bg-white/10"
@@ -48,7 +48,7 @@ export default function Sidebar({ role, active, user, badges = {} }) {
                 <Icon name={item.icon} />
                 <span className="flex-1">{item.label}</span>
                 {badge > 0 && (
-                  <span className="flex h-[26px] min-w-[26px] items-center justify-center rounded-full bg-badge px-1.5 text-sm font-bold text-white">
+                  <span className="flex h-6.5 min-w-6.5 items-center justify-center rounded-full bg-badge px-1.5 text-sm font-bold text-white">
                     {badge}
                   </span>
                 )}
@@ -60,13 +60,13 @@ export default function Sidebar({ role, active, user, badges = {} }) {
 
       <div className="mt-auto flex flex-col gap-2.5">
         <div className="flex items-center gap-2 px-3 text-[13px] text-[#b9d0ca]">
-          <span className="size-[9px] shrink-0 rounded-full bg-[#4ade80]" />
+          <span className="size-2.25 shrink-0 rounded-full bg-[#4ade80]" />
           Everything is saved
         </div>
         <button
           type="button"
           onClick={handleSignOut}
-          className="flex min-h-[50px] cursor-pointer items-center gap-3 rounded-xl border border-menu-border bg-transparent px-3.5 text-base font-semibold text-menu-text hover:bg-white/10"
+          className="flex min-h-12.5 cursor-pointer items-center gap-3 rounded-xl border border-menu-border bg-transparent px-3.5 text-base font-semibold text-menu-text hover:bg-white/10"
         >
           <Icon name="signOut" size={20} />
           Sign out

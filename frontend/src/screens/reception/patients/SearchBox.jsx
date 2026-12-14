@@ -18,7 +18,7 @@ export default function SearchBox({ value, onChange }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Name, phone or clinic number"
-        className="min-h-[68px] w-full rounded-2xl border-2 border-line bg-white pr-5 pl-15 text-xl text-ink outline-none placeholder:text-muted focus:border-teal"
+        className="min-h-17 w-full rounded-2xl border-2 border-line bg-white pr-5 pl-15 text-xl text-ink outline-none placeholder:text-muted focus:border-teal"
       />
     </div>
   );
