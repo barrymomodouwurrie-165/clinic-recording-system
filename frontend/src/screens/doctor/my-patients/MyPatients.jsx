@@ -1,8 +1,8 @@
+import TodayLabel from "../../../components/TodayLabel";
 import AppLayout from "../../../components/layout/AppLayout";
 import NextPatientCard from "./NextPatientCard";
 import PatientList from "./PatientList";
 import SeenToday from "./SeenToday";
-import { today } from "../../../data/sampleData";
 import { useClinicData } from "../../../store/clinicData";
 
 export default function MyPatients() {
@@ -21,7 +21,7 @@ export default function MyPatients() {
   return (
     <AppLayout active="home">
       <header>
-        <div className="text-base text-muted">{today}</div>
+        <TodayLabel />
         <h1 className="mt-1 mb-0 text-[32px] font-bold">My patients</h1>
       </header>
 

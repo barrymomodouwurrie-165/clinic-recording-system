@@ -1,3 +1,4 @@
+import TodayLabel from "../../../components/TodayLabel";
 import { useState } from "react";
 import AppLayout from "../../../components/layout/AppLayout";
 import Card from "../../../components/Card";
@@ -6,7 +7,6 @@ import MonthlyBars from "./MonthlyBars";
 import RankedBars from "./RankedBars";
 import ReportTable from "./ReportTable";
 import SummaryTiles from "./SummaryTiles";
-import { today } from "../../../data/sampleData";
 import { useClinicData } from "../../../store/clinicData";
 import { formatDalasi } from "../../../utils/money";
 import {
@@ -143,7 +143,7 @@ export default function Reports() {
     <AppLayout active="reports">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="text-base text-muted">{today}</div>
+          <TodayLabel />
           <h1 className="mt-1 mb-0 text-[32px] font-bold">Reports</h1>
         </div>
         <div className="flex flex-wrap gap-3 print:hidden">

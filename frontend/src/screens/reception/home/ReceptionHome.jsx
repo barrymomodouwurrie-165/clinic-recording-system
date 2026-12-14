@@ -1,15 +1,17 @@
+import TodayLabel from "../../../components/TodayLabel";
+import useClock, { greeting } from "../../../utils/useClock";
 import AppLayout from "../../../components/layout/AppLayout";
 import DoctorFreeBanner from "./DoctorFreeBanner";
 import QuickActions from "./QuickActions";
 import PatientBoard from "./PatientBoard";
 import TodaySummary from "./TodaySummary";
-import { today } from "../../../data/sampleData";
 import { useSession } from "../../../store/session";
 import { useClinicData } from "../../../store/clinicData";
 import { formatDalasi } from "../../../utils/money";
 
 export default function ReceptionHome() {
   const { user } = useSession();
+  const now = useClock();
   const { board, payments, lastFinished, checkIn, sendToDoctor, today: todayDate } = useClinicData();
 
   const inStage = (stage) => board.filter((p) => p.stage === stage);
@@ -29,8 +31,8 @@ export default function ReceptionHome() {
   return (
     <AppLayout active="home">
       <header>
-        <div className="text-base text-muted">{today}</div>
-        <h1 className="mt-1 mb-0 text-[32px] font-bold">{isAdmin ? "Clinic today" : `Good morning, ${user.name}`}</h1>
+        <TodayLabel />
+        <h1 className="mt-1 mb-0 text-[32px] font-bold">{isAdmin ? "Clinic today" : `${greeting(now)}, ${user.name}`}</h1>
         {isAdmin && <p className="mt-1 mb-0 text-base text-muted">What is happening at the clinic today. Reception and the doctor handle the patients.</p>}
       </header>
 

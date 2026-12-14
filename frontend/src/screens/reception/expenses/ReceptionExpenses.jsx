@@ -1,10 +1,11 @@
+import TodayLabel from "../../../components/TodayLabel";
 import { useState } from "react";
 import AppLayout from "../../../components/layout/AppLayout";
 import Icon from "../../../components/Icon";
 import ExpenseForm from "./ExpenseForm";
 import RecentExpensesList from "./RecentExpensesList";
 import { formatDalasi } from "../../../utils/money";
-import { today, todayDate } from "../../../data/sampleData";
+import { todayDate } from "../../../data/sampleData";
 import { useSession } from "../../../store/session";
 import { useClinicData } from "../../../store/clinicData";
 import { earliestReceptionDate } from "./expenseRules";
@@ -43,7 +44,7 @@ export default function ReceptionExpenses() {
   return (
     <AppLayout active="expenses">
       <header>
-        <div className="text-base text-muted">{today}</div>
+        <TodayLabel />
         <h1 className="mt-1 mb-0 text-[32px] font-bold">Expenses</h1>
       </header>
 

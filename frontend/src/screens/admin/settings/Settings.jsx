@@ -4,7 +4,7 @@ import PriceListTab from "./PriceListTab";
 import StaffTab from "./StaffTab";
 import ListsTab from "./ListsTab";
 import BackupsTab from "./BackupsTab";
-import { today } from "../../../data/sampleData";
+import TodayLabel from "../../../components/TodayLabel";
 
 const tabs = [
   { id: "prices", label: "Exam price list", screen: PriceListTab },
@@ -20,7 +20,7 @@ export default function Settings() {
   return (
     <AppLayout active="settings">
       <header>
-        <div className="text-base text-muted">{today}</div>
+        <TodayLabel />
         <h1 className="mt-1 mb-0 text-[32px] font-bold">Settings</h1>
       </header>
       <div role="tablist" aria-label="Settings" className="flex flex-wrap gap-2">

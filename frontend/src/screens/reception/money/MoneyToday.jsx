@@ -1,3 +1,4 @@
+import TodayLabel from "../../../components/TodayLabel";
 import { useState } from "react";
 import AppLayout from "../../../components/layout/AppLayout";
 import Icon from "../../../components/Icon";
@@ -6,7 +7,6 @@ import TotalsCard from "./TotalsCard";
 import PaymentsTable from "./PaymentsTable";
 import CashDrawerCheck from "./CashDrawerCheck";
 import OutstandingBalances from "./OutstandingBalances";
-import { today } from "../../../data/sampleData";
 import { useClinicData } from "../../../store/clinicData";
 
 function totalsBy(payments, field, order) {
@@ -42,7 +42,7 @@ export default function MoneyToday() {
   return (
     <AppLayout active="money">
       <header>
-        <div className="text-base text-muted">{today}</div>
+        <TodayLabel />
         <h1 className="mt-1 mb-0 text-[32px] font-bold">Money today</h1>
       </header>
 

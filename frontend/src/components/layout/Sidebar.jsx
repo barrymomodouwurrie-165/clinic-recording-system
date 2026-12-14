@@ -17,7 +17,7 @@ export default function Sidebar({ role, active, user, badges = {} }) {
   return (
     <nav
       aria-label="Main"
-      className="flex min-h-full flex-col gap-6 bg-menu px-3.5 py-5 text-menu-text lg:min-h-screen"
+      className="flex min-h-full flex-col lg:h-full gap-6 bg-menu px-3.5 py-5 text-menu-text lg:min-h-screen"
     >
       <div className="px-2">
         <ClinicLogo />

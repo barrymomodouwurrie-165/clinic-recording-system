@@ -1,3 +1,4 @@
+import TodayLabel from "../../../components/TodayLabel";
 import { useState } from "react";
 import AppLayout from "../../../components/layout/AppLayout";
 import Card from "../../../components/Card";
@@ -6,7 +7,6 @@ import UploadStep from "./UploadStep";
 import MatchStep from "./MatchStep";
 import CheckStep from "./CheckStep";
 import { checkRow, countPatients, guessColumns } from "./importRules";
-import { today } from "../../../data/sampleData";
 import { useClinicData } from "../../../store/clinicData";
 import { parseDate } from "../../../utils/dates";
 import { mainButton } from "../settings/styles";
@@ -65,7 +65,7 @@ export default function ImportExcel() {
   return (
     <AppLayout active="import">
       <header>
-        <div className="text-base text-muted">{today}</div>
+        <TodayLabel />
         <h1 className="mt-1 mb-0 text-[32px] font-bold">Import Excel</h1>
       </header>
       <ImportSteps current={step} />

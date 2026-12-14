@@ -1,9 +1,9 @@
+import TodayLabel from "../../../components/TodayLabel";
 import { useState } from "react";
 import AppLayout from "../../../components/layout/AppLayout";
 import MonthNav from "./MonthNav";
 import CategoryBars from "./CategoryBars";
 import MonthExpensesList from "./MonthExpensesList";
-import { today } from "../../../data/sampleData";
 import { useClinicData } from "../../../store/clinicData";
 import { parseDate } from "../../../utils/dates";
 
@@ -28,7 +28,7 @@ export default function AdminExpenses() {
   return (
     <AppLayout active="expenses">
       <header>
-        <div className="text-base text-muted">{today}</div>
+        <TodayLabel />
         <h1 className="mt-1 mb-0 text-[32px] font-bold">Expenses</h1>
         <p className="mt-1 mb-0 text-base text-muted">Expenses are recorded by reception and paid from the cash drawer.</p>
       </header>
