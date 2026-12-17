@@ -7,13 +7,18 @@ import StepTabs from "./StepTabs";
 import MeasurementsStep from "./MeasurementsStep";
 import AboutVisitStep from "./AboutVisitStep";
 import ExamReportStep from "./ExamReportStep";
+import ReferralChoice from "./ReferralChoice";
 import { useClinicData } from "../../../store/clinicData";
 
-const steps = [
-  { title: "Measurements", hint: "Optional" },
-  { title: "About the visit", hint: "Last period, referral, history" },
-  { title: "Scan report", hint: "One tab per exam" },
+const allSteps = [
+  { id: "measurements", title: "Measurements", hint: "Optional" },
+  { id: "about", title: "About the visit", hint: "Last period, history" },
+  { id: "exams", title: "Scan report", hint: "One tab per exam" },
 ];
+
+const stepsFor = (referred) => (referred === "Referred" ? allSteps.filter((s) => s.id !== "measurements") : allSteps);
+
+const startingReferral = (report) => (report.referred ? report.referred : report.about?.referredBy?.trim() ? "Referred" : "");
 
 const pronoun = (patient) => (patient.sex === "Male" ? "him" : "her");
 
@@ -52,13 +57,15 @@ function Finished({ name, sentToPay }) {
 }
 
 function ReportForm({ patient, visit, today, onSave, onExamsChange, onFinish }) {
-  const [report, setReport] = useState(
-    () =>
-      visit.report || {
-        measurements: {},
-        about: { lmp: patient.pregnancy?.lmp || "", referredBy: "", history: "" },
-        exams: {},
-      }
+  const [report, setReport] = useState(() =>
+    visit.report
+      ? { ...visit.report, referred: startingReferral(visit.report) }
+      : {
+          referred: "",
+          measurements: {},
+          about: { lmp: patient.pregnancy?.lmp || "", referredBy: "", history: "" },
+          exams: {},
+        }
   );
   const [step, setStep] = useState(0);
   const [saved, setSaved] = useState(Boolean(visit.report));
@@ -71,6 +78,16 @@ function ReportForm({ patient, visit, today, onSave, onExamsChange, onFinish }) 
     setSaved(true);
   }
 
+  const steps = stepsFor(report.referred);
+  const stepId = steps[step].id;
+  const lastStep = steps.length - 1;
+
+  function chooseReferral(referred) {
+    if (referred === report.referred) return;
+    update("referred", referred);
+    setStep(0);
+  }
+
   const noExam = visit.exams.length === 0;
   const problems = noExam || visit.exams.some((name) => !(report.exams[name]?.conclusion || "").trim());
   const sendsToPay = visit.stage === "doctor";
@@ -78,14 +95,26 @@ function ReportForm({ patient, visit, today, onSave, onExamsChange, onFinish }) 
   function finish() {
     setTriedToFinish(true);
     if (problems) {
-      setStep(2);
+      setStep(lastStep);
       return;
     }
     onFinish(sendsToPay);
   }
 
+  if (!report.referred) {
+    return (
+      <Card>
+        <ReferralChoice name={patient.name} value="" onChange={chooseReferral} />
+      </Card>
+    );
+  }
+
   return (
     <>
+      <Card>
+        <ReferralChoice name={patient.name} value={report.referred} onChange={chooseReferral} />
+      </Card>
+
       <StepTabs steps={steps} current={step} onSelect={setStep} />
 
       <Card
@@ -97,13 +126,19 @@ function ReportForm({ patient, visit, today, onSave, onExamsChange, onFinish }) 
           </span>
         }
       >
-        {step === 0 && (
+        {stepId === "measurements" && (
           <MeasurementsStep measurements={report.measurements} onChange={(value) => update("measurements", value)} />
         )}
-        {step === 1 && (
-          <AboutVisitStep about={report.about} sex={patient.sex} today={today} onChange={(value) => update("about", value)} />
+        {stepId === "about" && (
+          <AboutVisitStep
+            about={report.about}
+            sex={patient.sex}
+            today={today}
+            referred={report.referred === "Referred"}
+            onChange={(value) => update("about", value)}
+          />
         )}
-        {step === 2 && (
+        {stepId === "exams" && (
           <ExamReportStep
             exams={visit.exams}
             walkIn={visit.walkIn}
@@ -126,7 +161,7 @@ function ReportForm({ patient, visit, today, onSave, onExamsChange, onFinish }) 
             ‹ Back
           </button>
         )}
-        {step < steps.length - 1 && (
+        {step < lastStep && (
           <button
             type="button"
             onClick={() => setStep(step + 1)}
@@ -135,7 +170,7 @@ function ReportForm({ patient, visit, today, onSave, onExamsChange, onFinish }) 
             Next ›
           </button>
         )}
-        {step === steps.length - 1 && (
+        {step === lastStep && (
           <button
             type="button"
             onClick={finish}

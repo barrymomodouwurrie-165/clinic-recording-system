@@ -119,7 +119,7 @@ export default function ClinicDataProvider({ children }) {
     const visit = visits.find((v) => v.patientId === patientId);
     if (!visit || visit.exams.length === 0 || visit.reportDone) return;
     const report = visit.report || { measurements: {}, about: {}, exams: {} };
-    const m = report.measurements || {};
+    const m = report.referred === "Referred" ? {} : report.measurements || {};
     const number = (value) => (value === "" || value == null ? null : Number(value));
     const reading = {
       date: todayDate,

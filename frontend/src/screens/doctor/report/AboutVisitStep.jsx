@@ -3,7 +3,7 @@ import TextField from "../../../components/TextField";
 import { addDays, formatDate, parseDate } from "../../../utils/dates";
 import { pregnancyFromLmp } from "../../../utils/pregnancy";
 
-export default function AboutVisitStep({ about, sex, today, onChange }) {
+export default function AboutVisitStep({ about, sex, today, referred, onChange }) {
   const set = (field) => (value) => onChange({ ...about, [field]: value });
   const pregnancy = about.lmp ? pregnancyFromLmp(about.lmp, today) : null;
 
@@ -36,13 +36,15 @@ export default function AboutVisitStep({ about, sex, today, onChange }) {
         </div>
       )}
 
-      <TextField
-        id="referring-doctor"
-        label="Referring doctor or pharmacist"
-        placeholder="Leave empty if not referred"
-        value={about.referredBy || ""}
-        onChange={set("referredBy")}
-      />
+      {referred && (
+        <TextField
+          id="referring-doctor"
+          label="Referring doctor or pharmacist (optional)"
+          placeholder="e.g. Dr Jallow, Kanifing"
+          value={about.referredBy || ""}
+          onChange={set("referredBy")}
+        />
+      )}
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="visit-history" className="text-base font-semibold">

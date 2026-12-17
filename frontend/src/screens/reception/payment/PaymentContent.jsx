@@ -4,7 +4,20 @@ import PaymentCard from "./PaymentCard";
 import PaymentSaved from "./PaymentSaved";
 import { useClinicData } from "../../../store/clinicData";
 
-export default function PaymentContent({ patient, todayExams, referredBy = "", onRecord }) {
+function startingAnswer(doctorReferral, referredBy) {
+  if (doctorReferral === "Referred") return "Yes";
+  if (doctorReferral === "Not referred") return "No";
+  return referredBy ? "Yes" : "";
+}
+
+function doctorNoteOf(doctorReferral, referredBy) {
+  if (doctorReferral === "Not referred") return "From the doctor's report: not referred";
+  if (referredBy) return `From the doctor's report: referred by ${referredBy}`;
+  if (doctorReferral === "Referred") return "From the doctor's report: referred";
+  return "";
+}
+
+export default function PaymentContent({ patient, todayExams, doctorReferral = "", referredBy = "", onRecord }) {
   const { priceOf, consultationFee: feeAmount } = useClinicData();
   const [startingExams] = useState(() => todayExams.map((name) => ({ name, price: priceOf(name) })));
   const [startingBalance] = useState(patient.balance);
@@ -13,7 +26,7 @@ export default function PaymentContent({ patient, todayExams, referredBy = "", o
   const hasExams = startingExams.length > 0;
 
   const [exams, setExams] = useState(startingExams);
-  const [referred, setReferred] = useState(referredBy && todayExams.length > 0 ? "Yes" : "");
+  const [referred, setReferred] = useState(todayExams.length > 0 ? startingAnswer(doctorReferral, referredBy) : "");
   const [payment, setPayment] = useState({ method: "", reference: "", received: "" });
   const [triedToSave, setTriedToSave] = useState(false);
   const [saved, setSaved] = useState(null);
@@ -75,7 +88,7 @@ export default function PaymentContent({ patient, todayExams, referredBy = "", o
           onPriceChange={changePrice}
           showErrors={triedToSave}
           referredError={errors.referred}
-          referredBy={hasExams ? referredBy : ""}
+          doctorNote={hasExams ? doctorNoteOf(doctorReferral, referredBy) : ""}
         />
       </div>
       <div className="min-w-0 flex-[2_1_320px]">
