@@ -1,4 +1,6 @@
 import TodayLabel from "../../../components/TodayLabel";
+import useClock, { greeting } from "../../../utils/useClock";
+import { useSession } from "../../../store/session";
 import AppLayout from "../../../components/layout/AppLayout";
 import NextPatientCard from "./NextPatientCard";
 import PatientList from "./PatientList";
@@ -6,6 +8,8 @@ import SeenToday from "./SeenToday";
 import { useClinicData } from "../../../store/clinicData";
 
 export default function MyPatients() {
+  const { user } = useSession();
+  const now = useClock();
   const { board, patients, sendToDoctor, finishVisit, setVisitExams, today: todayDate } = useClinicData();
 
   const inStage = (stage) => board.filter((p) => p.stage === stage);
@@ -22,7 +26,7 @@ export default function MyPatients() {
     <AppLayout active="home">
       <header>
         <TodayLabel />
-        <h1 className="mt-1 mb-0 text-[32px] font-bold">My patients</h1>
+        <h1 className="mt-1 mb-0 text-[32px] font-bold">{`${greeting(now)}, ${user.name}`}</h1>
       </header>
 
       <NextPatientCard

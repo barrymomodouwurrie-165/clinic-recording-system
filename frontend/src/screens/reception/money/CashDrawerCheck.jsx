@@ -20,12 +20,25 @@ function CountResult({ expected, counted }) {
   );
 }
 
-export default function CashDrawerCheck({ cashTaken, doctorFees, expenses, counted, onCountedChange, error }) {
-  const expected = cashTaken - doctorFees - expenses;
+export default function CashDrawerCheck({
+  cashTaken,
+  doctorFees,
+  cashExpenses,
+  waveExpenses,
+  bankExpenses,
+  counted,
+  onCountedChange,
+  error,
+}) {
+  const expected = cashTaken - doctorFees - cashExpenses;
+  const notFromDrawer = [
+    ["Wave", waveExpenses],
+    ["Bank", bankExpenses],
+  ].filter(([, amount]) => amount > 0);
   const rows = [
     ["Cash taken today", formatDalasi(cashTaken), ""],
     ["Consultation fees given to the doctor", `− ${formatDalasi(doctorFees)}`, "text-doctor"],
-    ["Expenses paid today", `− ${formatDalasi(expenses)}`, "text-amber-dark"],
+    ["Expenses paid in cash today", `− ${formatDalasi(cashExpenses)}`, "text-amber-dark"],
   ];
 
   return (
@@ -38,6 +51,12 @@ export default function CashDrawerCheck({ cashTaken, doctorFees, expenses, count
           </li>
         ))}
       </ul>
+      {notFromDrawer.length > 0 && (
+        <p className="m-0 text-[15px] text-muted">
+          Not from the drawer:{" "}
+          {notFromDrawer.map(([source, amount]) => `${formatDalasi(amount)} paid from ${source}`).join(" and ")}.
+        </p>
+      )}
       <div className="flex items-center justify-between gap-3 rounded-xl bg-grey-soft px-4 py-3">
         <span className="text-[17px] font-bold">Should be in the drawer</span>
         <strong className="text-[24px]">{formatDalasi(expected)}</strong>

@@ -11,6 +11,7 @@ import TakePayment from "./screens/reception/payment/TakePayment";
 import MoneyToday from "./screens/reception/money/MoneyToday";
 import Appointments from "./screens/reception/appointments/Appointments";
 import ReceptionExpenses from "./screens/reception/expenses/ReceptionExpenses";
+import WeeklyRecord from "./screens/reception/week/WeeklyRecord";
 import MyPatients from "./screens/doctor/my-patients/MyPatients";
 import PatientHistory from "./screens/doctor/history/PatientHistory";
 import ScanReport from "./screens/doctor/report/ScanReport";
@@ -51,6 +52,7 @@ function App() {
             <Route path="/settings" element={only(["admin"], <Settings />)} />
             <Route path="/import" element={only(["admin"], <ImportExcel />)} />
             <Route path="/reception/expenses" element={only(frontDesk, <ReceptionExpenses />)} />
+            <Route path="/weekly-record" element={only(frontDesk, <WeeklyRecord />)} />
 
             <Route path="*" element={only(everyone, <NotBuiltYet />)} />
           </Routes>

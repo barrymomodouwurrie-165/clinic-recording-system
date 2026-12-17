@@ -8,6 +8,7 @@ import PaymentsTable from "./PaymentsTable";
 import CashDrawerCheck from "./CashDrawerCheck";
 import OutstandingBalances from "./OutstandingBalances";
 import { useClinicData } from "../../../store/clinicData";
+import { totalsByPaidFrom } from "../expenses/expenseRules";
 
 function totalsBy(payments, field, order) {
   const sums = {};
@@ -30,7 +31,7 @@ export default function MoneyToday() {
   const byMethod = totalsBy(todayPayments, "method", ["Cash", "Wave", "Bank"]);
   const byStaff = totalsBy(todayPayments, "takenBy", []);
   const cashTaken = byMethod.find(([method]) => method === "Cash")[1];
-  const expensesTotal = todayExpenses.reduce((sum, e) => sum + e.amount, 0);
+  const expensesBySource = totalsByPaidFrom(todayExpenses);
   const owing = patients.filter((p) => p.balance > 0);
 
   function closeDay() {
@@ -67,7 +68,9 @@ export default function MoneyToday() {
           <CashDrawerCheck
             cashTaken={cashTaken}
             doctorFees={consultationFees}
-            expenses={expensesTotal}
+            cashExpenses={expensesBySource.Cash}
+            waveExpenses={expensesBySource.Wave}
+            bankExpenses={expensesBySource.Bank}
             counted={counted}
             onCountedChange={setCounted}
             error={triedToClose && counted === "" ? "Count the cash before closing the day." : ""}

@@ -73,8 +73,17 @@ export function historyExpenses(today, fromDaysAgo) {
   const random = seededRandom(7177);
   const expenses = [];
   const end = parseDate(today);
+  const sourceOf = (category) => (category === "Electricity" || category === "Phone and internet credit" ? "Wave" : category === "Medical supplies" ? "Bank" : "Cash");
   const add = (back, description, category, amount) =>
-    expenses.push({ id: `he-${back}-${expenses.length}`, date: formatDate(addDays(end, -back)), description, category, amount, paidBy: "Amie" });
+    expenses.push({
+      id: `he-${back}-${expenses.length}`,
+      date: formatDate(addDays(end, -back)),
+      description,
+      category,
+      amount,
+      paidFrom: sourceOf(category),
+      paidBy: "Amie",
+    });
   for (let back = HISTORY_DAYS; back > fromDaysAgo; back--) {
     if (addDays(end, -back).getUTCDay() === 0) continue;
     if (back % 14 === 0) add(back, "NAWEC electricity cash power", "Electricity", 1500);

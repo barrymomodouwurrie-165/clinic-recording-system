@@ -3,7 +3,7 @@ import Card from "../../../components/Card";
 import ExpenseItem from "./ExpenseItem";
 import { formatDalasi } from "../../../utils/money";
 import { dayName, parseDate } from "../../../utils/dates";
-import { earliestReceptionDate, groupByDate } from "./expenseRules";
+import { earliestReceptionDate, groupByDate, paidFromText } from "./expenseRules";
 
 const RECENT_DAYS = 2;
 
@@ -55,7 +55,7 @@ export default function RecentExpensesList({ expenses, today, editingId, onEdit,
                 <span>Total</span>
                 <span>{formatDalasi(total)}</span>
               </div>
-              <span className="text-sm">Taken from the cash drawer</span>
+              <span className="text-sm">{paidFromText(group.items)}</span>
             </div>
           </section>
         );

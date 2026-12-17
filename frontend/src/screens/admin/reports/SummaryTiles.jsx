@@ -5,7 +5,11 @@ export default function SummaryTiles({ totals, label }) {
     ["Money collected", formatDalasi(totals.collected), ""],
     ["− Doctor's fees", formatDalasi(totals.doctorFees), "Consultation fees the doctor takes home"],
     ["= Clinic income", formatDalasi(totals.income), ""],
-    ["− Expenses", formatDalasi(totals.expenses), "Paid from the cash drawer"],
+    [
+      "− Expenses",
+      formatDalasi(totals.expenses),
+      `Cash ${formatDalasi(totals.expensesCash)} · Wave ${formatDalasi(totals.expensesWave)} · Bank ${formatDalasi(totals.expensesBank)}`,
+    ],
   ];
   const negative = totals.leftOver < 0;
 

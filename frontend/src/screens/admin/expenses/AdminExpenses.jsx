@@ -30,7 +30,7 @@ export default function AdminExpenses() {
       <header>
         <TodayLabel />
         <h1 className="mt-1 mb-0 text-[32px] font-bold">Expenses</h1>
-        <p className="mt-1 mb-0 text-base text-muted">Expenses are recorded by reception and paid from the cash drawer.</p>
+        <p className="mt-1 mb-0 text-base text-muted">Expenses are recorded by reception and paid from Cash, Wave or Bank.</p>
       </header>
 
       <MonthNav

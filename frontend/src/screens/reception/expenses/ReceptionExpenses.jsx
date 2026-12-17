@@ -27,7 +27,7 @@ export default function ReceptionExpenses() {
       return;
     }
     addExpense(expense);
-    setMessage(`Saved: ${expense.description} — ${formatDalasi(expense.amount)} on ${expense.date}`);
+    setMessage(`Saved: ${expense.description} — ${formatDalasi(expense.amount)} from ${expense.paidFrom} on ${expense.date}`);
   }
 
   function deleteExpense(expense) {

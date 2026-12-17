@@ -1,4 +1,5 @@
 import { parseDate } from "../../../utils/dates";
+import { totalsByPaidFrom } from "../../reception/expenses/expenseRules";
 
 export const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -30,6 +31,7 @@ export function monthTotals(payments, expenses, month) {
   const expenseTotal = sum(spent, (e) => e.amount);
   const visits = paid.filter(isVisit);
   const byMethod = (method) => sum(paid.filter((p) => p.method === method), (p) => p.amount);
+  const spentFrom = totalsByPaidFrom(spent);
   return {
     month,
     collected,
@@ -40,6 +42,9 @@ export function monthTotals(payments, expenses, month) {
     cash: byMethod("Cash"),
     wave: byMethod("Wave"),
     bank: byMethod("Bank"),
+    expensesCash: spentFrom.Cash,
+    expensesWave: spentFrom.Wave,
+    expensesBank: spentFrom.Bank,
     newPatients: visits.filter((p) => p.newPatient).length,
     returning: visits.filter((p) => !p.newPatient).length,
     exams: visits.reduce((n, p) => n + p.exams.split(" + ").length, 0),

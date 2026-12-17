@@ -174,21 +174,21 @@ export const appointments = [
 ];
 
 export const recentExpenses = [
-  { id: 1, date: todayDate, description: "Fuel for the generator", category: "Fuel", amount: 500, paidBy: "Amie" },
-  { id: 2, date: todayDate, description: "Cleaning supplies", category: "Cleaning", amount: 250, paidBy: "Amie" },
-  { id: 3, date: daysAgo(2), description: "Ultrasound gel (2 bottles)", category: "Medical supplies", amount: 600, paidBy: "Amie" },
-  { id: 4, date: daysAgo(2), description: "Africell credit for the clinic phone", category: "Phone and internet credit", amount: 200, paidBy: "Amie" },
-  { id: 5, date: daysAgo(3), description: "Water for the waiting room", category: "Water", amount: 150, paidBy: "Amie" },
-  { id: 6, date: daysAgo(8), description: "NAWEC electricity cash power", category: "Electricity", amount: 1500, paidBy: "Amie" },
-  { id: 7, date: daysAgo(9), description: "Fuel for the generator", category: "Fuel", amount: 700, paidBy: "Amie" },
-  { id: 8, date: daysAgo(10), description: "Printer paper and ink", category: "Office supplies", amount: 850, paidBy: "Amie" },
-  { id: 9, date: daysAgo(15), description: "Fix the waiting room fan", category: "Repairs", amount: 600, paidBy: "Amie" },
-  { id: 10, date: daysAgo(18), description: "Gloves and probe covers", category: "Medical supplies", amount: 1200, paidBy: "Amie" },
-  { id: 11, date: daysAgo(26), description: "NAWEC electricity cash power", category: "Electricity", amount: 1500, paidBy: "Amie" },
-  { id: 12, date: daysAgo(30), description: "Fuel for the generator", category: "Fuel", amount: 650, paidBy: "Amie" },
-  { id: 13, date: daysAgo(34), description: "Taxi to collect supplies", category: "Transport", amount: 300, paidBy: "Amie" },
-  { id: 14, date: daysAgo(40), description: "Ultrasound gel (3 bottles)", category: "Medical supplies", amount: 900, paidBy: "Amie" },
-  { id: 15, date: daysAgo(45), description: "Cleaning supplies", category: "Cleaning", amount: 300, paidBy: "Amie" },
+  { id: 1, date: todayDate, description: "Fuel for the generator", category: "Fuel", amount: 500, paidFrom: "Cash", paidBy: "Amie" },
+  { id: 2, date: todayDate, description: "Cleaning supplies", category: "Cleaning", amount: 250, paidFrom: "Cash", paidBy: "Amie" },
+  { id: 3, date: daysAgo(2), description: "Ultrasound gel (2 bottles)", category: "Medical supplies", amount: 600, paidFrom: "Bank", paidBy: "Amie" },
+  { id: 4, date: daysAgo(2), description: "Africell credit for the clinic phone", category: "Phone and internet credit", amount: 200, paidFrom: "Wave", paidBy: "Amie" },
+  { id: 5, date: daysAgo(3), description: "Water for the waiting room", category: "Water", amount: 150, paidFrom: "Cash", paidBy: "Amie" },
+  { id: 6, date: daysAgo(8), description: "NAWEC electricity cash power", category: "Electricity", amount: 1500, paidFrom: "Wave", paidBy: "Amie" },
+  { id: 7, date: daysAgo(9), description: "Fuel for the generator", category: "Fuel", amount: 700, paidFrom: "Cash", paidBy: "Amie" },
+  { id: 8, date: daysAgo(10), description: "Printer paper and ink", category: "Office supplies", amount: 850, paidFrom: "Cash", paidBy: "Amie" },
+  { id: 9, date: daysAgo(15), description: "Fix the waiting room fan", category: "Repairs", amount: 600, paidFrom: "Cash", paidBy: "Amie" },
+  { id: 10, date: daysAgo(18), description: "Gloves and probe covers", category: "Medical supplies", amount: 1200, paidFrom: "Bank", paidBy: "Amie" },
+  { id: 11, date: daysAgo(26), description: "NAWEC electricity cash power", category: "Electricity", amount: 1500, paidFrom: "Wave", paidBy: "Amie" },
+  { id: 12, date: daysAgo(30), description: "Fuel for the generator", category: "Fuel", amount: 650, paidFrom: "Cash", paidBy: "Amie" },
+  { id: 13, date: daysAgo(34), description: "Taxi to collect supplies", category: "Transport", amount: 300, paidFrom: "Cash", paidBy: "Amie" },
+  { id: 14, date: daysAgo(40), description: "Ultrasound gel (3 bottles)", category: "Medical supplies", amount: 900, paidFrom: "Bank", paidBy: "Amie" },
+  { id: 15, date: daysAgo(45), description: "Cleaning supplies", category: "Cleaning", amount: 300, paidFrom: "Cash", paidBy: "Amie" },
 ];
 
 export const todayPayments = [

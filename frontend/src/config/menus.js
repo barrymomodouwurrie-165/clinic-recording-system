@@ -17,6 +17,7 @@ export const menus = {
     { id: "appointments", label: "Appointments", icon: "appointments", to: "/appointments" },
     { id: "money", label: "Money today", icon: "payments", to: "/money-today" },
     { id: "expenses", label: "Expenses", icon: "expenses", to: "/reception/expenses" },
+    { id: "week", label: "Weekly record", icon: "reports", to: "/weekly-record" },
   ],
   doctor: [
     { id: "home", label: "My patients", icon: "home", to: "/doctor" },

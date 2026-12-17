@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Card from "../../../components/Card";
 import { formatDalasi } from "../../../utils/money";
+import { paidFromText } from "../../reception/expenses/expenseRules";
 
 const BAR = "#257de0";
 
@@ -19,7 +20,8 @@ export default function CategoryBars({ expenses, monthLabel }) {
         <span className="text-base text-muted">Spent in {monthLabel}</span>
         <strong className="text-[40px] leading-tight">{formatDalasi(total)}</strong>
         <span className="text-[15px] text-muted">
-          {expenses.length} {expenses.length === 1 ? "expense" : "expenses"} · all paid from the cash drawer
+          {expenses.length} {expenses.length === 1 ? "expense" : "expenses"}
+          {expenses.length > 0 && ` · ${paidFromText(expenses)}`}
         </span>
       </div>
 

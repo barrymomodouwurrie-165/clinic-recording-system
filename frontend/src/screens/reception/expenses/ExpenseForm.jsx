@@ -4,8 +4,10 @@ import TextField from "../../../components/TextField";
 import DatePicker from "../../../components/DatePicker";
 import MoneyField from "../../../components/MoneyField";
 import SelectField from "../../../components/SelectField";
+import ChoiceButtons from "../../../components/ChoiceButtons";
 import { useClinicData } from "../../../store/clinicData";
 import { isValidDate, parseDate } from "../../../utils/dates";
+import { PAID_FROM, paidFromOf } from "./expenseRules";
 
 function dateError(date, today, earliestDate) {
   if (!isValidDate(date)) return "Choose a date.";
@@ -16,8 +18,10 @@ function dateError(date, today, earliestDate) {
 
 export default function ExpenseForm({ editing, today, earliestDate, staffNames, currentUser, onSave, onCancelEdit }) {
   const { categories } = useClinicData();
-  const blank = { date: today, amount: "", description: "", category: "", paidBy: currentUser };
-  const [form, setForm] = useState(editing ? { ...editing, amount: String(editing.amount) } : blank);
+  const blank = { date: today, amount: "", description: "", category: "", paidFrom: "", paidBy: currentUser };
+  const [form, setForm] = useState(
+    editing ? { ...editing, amount: String(editing.amount), paidFrom: paidFromOf(editing) } : blank
+  );
   const [triedToSave, setTriedToSave] = useState(false);
 
   const set = (field) => (value) => setForm({ ...form, [field]: value });
@@ -27,11 +31,12 @@ export default function ExpenseForm({ editing, today, earliestDate, staffNames, 
     amount: triedToSave && amount === 0 ? "Enter the amount." : "",
     description: triedToSave && !form.description.trim() ? "Say what the money was for." : "",
     category: triedToSave && !form.category ? "Choose a category." : "",
+    paidFrom: triedToSave && !form.paidFrom ? "Choose where the money came from." : "",
   };
 
   function save() {
     setTriedToSave(true);
-    if (dateError(form.date, today, earliestDate) || amount === 0 || !form.description.trim() || !form.category) return;
+    if (dateError(form.date, today, earliestDate) || amount === 0 || !form.description.trim() || !form.category || !form.paidFrom) return;
     onSave({ ...form, amount, description: form.description.trim() });
     if (!editing) {
       setForm(blank);
@@ -72,6 +77,15 @@ export default function ExpenseForm({ editing, today, earliestDate, staffNames, 
           onChange={set("category")}
           error={errors.category}
         />
+
+        <div className="flex flex-col gap-1.5">
+          <ChoiceButtons label="Paid from" options={PAID_FROM} value={form.paidFrom} onChange={set("paidFrom")} />
+          {form.paidFrom === "Cash" && <span className="text-[15px] text-muted">Taken from the cash drawer</span>}
+          {(form.paidFrom === "Wave" || form.paidFrom === "Bank") && (
+            <span className="text-[15px] text-muted">Paid from the clinic's {form.paidFrom} account, not the cash drawer</span>
+          )}
+          {errors.paidFrom && <div className="text-[15px] font-semibold text-owed">{errors.paidFrom}</div>}
+        </div>
 
         <SelectField
           id="expense-paid-by"

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { formatDalasi } from "../../../utils/money";
+import { paidFromOf } from "./expenseRules";
 
 const smallButton = "min-h-11 cursor-pointer rounded-xl border-2 px-4 text-[15px] font-bold";
 
@@ -16,7 +17,7 @@ export default function ExpenseItem({ expense, isEditing, onEdit, onDelete, read
         <span className="flex flex-1 flex-col">
           <strong className="text-[17px]">{expense.description}</strong>
           <span className="text-[15px] text-muted">
-            {expense.category} · Paid by {expense.paidBy}
+            {expense.category} · {paidFromOf(expense)} · Paid by {expense.paidBy}
           </span>
         </span>
         <strong className="text-[19px]">{formatDalasi(expense.amount)}</strong>
