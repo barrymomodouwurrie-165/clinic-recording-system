@@ -42,3 +42,24 @@ body {
   background: var(--color-page);
   color: var(--color-ink);
 }
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .report-page {
+    break-after: page;
+  }
+
+  .report-page:last-child {
+    break-after: auto;
+  }
+}

@@ -15,6 +15,7 @@ import WeeklyRecord from "./screens/reception/week/WeeklyRecord";
 import MyPatients from "./screens/doctor/my-patients/MyPatients";
 import PatientHistory from "./screens/doctor/history/PatientHistory";
 import ScanReport from "./screens/doctor/report/ScanReport";
+import PrintReport from "./screens/doctor/report/print/PrintReport";
 import AdminExpenses from "./screens/admin/expenses/AdminExpenses";
 import Reports from "./screens/admin/reports/Reports";
 import Settings from "./screens/admin/settings/Settings";
@@ -41,6 +42,7 @@ function App() {
             <Route path="/patients" element={only(clinicStaff, <FindPatient />)} />
             <Route path="/patients/new" element={only(frontDesk, <NewPatient />)} />
             <Route path="/patients/:id/report" element={only(["doctor"], <ScanReport />)} />
+            <Route path="/patients/:id/report/print" element={only(["doctor"], <PrintReport />)} />
             <Route path="/patients/:id/history" element={only(clinicStaff, <PatientHistory />)} />
             <Route path="/patients/:id" element={only(frontDesk, <PatientProfile />)} />
             <Route path="/payment/:id" element={only(frontDesk, <TakePayment />)} />

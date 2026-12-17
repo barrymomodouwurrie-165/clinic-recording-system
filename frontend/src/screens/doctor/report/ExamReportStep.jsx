@@ -43,7 +43,7 @@ export default function ExamReportStep({ exams, walkIn, canChooseExams, reports,
                   }`}
                 >
                   {name}
-                  {showErrors && missing(name) && <span className={selected ? "text-white" : "text-owed"}> · needs conclusion</span>}
+                  {showErrors && missing(name) && <span className={selected ? "text-white" : "text-owed"}> · needs impression</span>}
                 </button>
               );
             })}
@@ -52,20 +52,21 @@ export default function ExamReportStep({ exams, walkIn, canChooseExams, reports,
           <div role="tabpanel" aria-label={active} className="flex flex-col gap-4">
             <ReportBox
               id={`findings-${active}`}
-              label="What was seen"
-              rows={6}
+              label="Findings"
+              rows={8}
+              placeholder="e.g. URINARY BLADDER: is normally distended…"
               value={report.findings}
               onChange={set("findings")}
             />
             <ReportBox
               id={`conclusion-${active}`}
-              label="Conclusion"
-              rows={2}
+              label="Impression — one point per line (numbered on the print)"
+              rows={3}
               value={report.conclusion}
               onChange={set("conclusion")}
-              error={showErrors && missing(active) ? "Write the conclusion for this exam." : ""}
+              error={showErrors && missing(active) ? "Write the impression for this exam." : ""}
             />
-            <ReportBox id={`advice-${active}`} label="Advice" rows={2} value={report.advice} onChange={set("advice")} />
+            <ReportBox id={`advice-${active}`} label="Recommendations" rows={2} value={report.advice} onChange={set("advice")} />
             <PicturesField id={`pictures-${active}`} pictures={report.pictures} onChange={set("pictures")} />
           </div>
         </>

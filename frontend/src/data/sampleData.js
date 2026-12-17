@@ -199,3 +199,26 @@ export const todayPayments = [
   { id: 5, time: "12:10pm", patient: "Jainaba Camara", exams: "Thyroid Scan", method: "Bank", reference: "BK-7781", amount: 1500, consultation: 0, takenBy: "Amie" },
   { id: 6, time: "12:45pm", patient: "Rohey Ceesay", exams: "ABD Pelvic Scan", method: "Cash", reference: "", amount: 1300, consultation: 300, takenBy: "Amie", newPatient: true },
 ];
+
+export const sampleReports = {
+  5: {
+    referred: "Referred",
+    measurements: {},
+    about: { lmp: "", referredBy: "Dr Ceesay, Brikama Health Centre", history: "Lower belly pain for one week" },
+    exams: {
+      "ABD Pelvic Scan": {
+        findings:
+          "LIVER: normal in size and echotexture. No focal lesion seen.\nGALLBLADDER: well distended, no stones seen.\nKIDNEYS: both normal in size and shape. No stones or hydronephrosis.\nURINARY BLADDER: normally distended, wall thickness normal.\nUterus: anteverted, normal in size.\nBilateral adnexa are unremarkable.",
+        conclusion: "Normal abdominal and pelvic scan\nNo free fluid seen",
+        advice: "Clinical correlation. Review if pain continues.",
+        pictures: [],
+      },
+      "Umbilical Artery Doppler": {
+        findings: "Umbilical artery waveform shows normal forward flow in diastole.\nResistance index is within normal range for gestational age.",
+        conclusion: "Normal umbilical artery Doppler",
+        advice: "Routine antenatal follow-up.",
+        pictures: [],
+      },
+    },
+  },
+};

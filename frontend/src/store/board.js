@@ -21,6 +21,8 @@ export function buildBoard(patients, visits, bookings, today) {
     wait: v.wait,
     stage: v.stage,
     reportDone: v.reportDone,
+    reportTime: v.reportTime || "",
+    reportBy: v.reportBy ?? null,
     walkIn: Boolean(v.walkIn),
     report: v.report || null,
     due: balanceOf(v.patientId),

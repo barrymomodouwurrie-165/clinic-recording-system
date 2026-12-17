@@ -7,6 +7,7 @@ import {
   appointments,
   lastFinishedPatient,
   recentExpenses,
+  sampleReports,
   todayDate,
   todayPatients,
   todayPayments,
@@ -33,6 +34,8 @@ const startingVisits = todayPatients
     stage: p.stage,
     wait: p.wait,
     reportDone: p.stage === "pay",
+    report: sampleReports[p.id],
+    reportTime: sampleReports[p.id] ? "1:45pm" : "",
   }));
 
 const startingPayments = [...historyPayments(todayDate), ...todayPayments.map((p) => ({ ...p, date: todayDate }))];
@@ -53,6 +56,7 @@ export default function ClinicDataProvider({ children }) {
   const [examList, setExamList] = useState(startingExams);
   const [consultationFee, setConsultationFee] = useState(CONSULTATION_FEE);
   const [categories, setCategories] = useState(expenseCategories);
+  const [signatures, setSignatures] = useState({});
 
   const priceOf = (name) => examList.find((e) => e.name === name)?.price ?? null;
 
@@ -138,7 +142,11 @@ export default function ClinicDataProvider({ children }) {
     }));
     const lmp = report.about?.lmp || "";
 
-    setVisits((list) => list.map((v) => (v.patientId === patientId ? { ...v, reportDone: true } : v)));
+    setVisits((list) =>
+      list.map((v) =>
+        v.patientId === patientId ? { ...v, reportDone: true, reportTime: currentTime(), reportBy: user?.id ?? null } : v
+      )
+    );
     changePatient(patientId, (p) => ({
       ...p,
       vitals: hasReading ? [...(p.vitals || []).filter((r) => r.date !== todayDate), reading] : p.vitals || [],
@@ -219,6 +227,20 @@ export default function ClinicDataProvider({ children }) {
     const before = expenses.find((e) => e.id === id);
     setExpenses((list) => list.filter((e) => e.id !== id));
     logActivity("Deleted an expense", before, null);
+  }
+
+  function saveSignature(image) {
+    if (!user) return;
+    setSignatures((all) => ({ ...all, [user.id]: image }));
+  }
+
+  function removeSignature() {
+    if (!user) return;
+    setSignatures((all) => {
+      const rest = { ...all };
+      delete rest[user.id];
+      return rest;
+    });
   }
 
   function addExam(name, price) {
@@ -315,7 +337,7 @@ export default function ClinicDataProvider({ children }) {
   }
 
   function backupData() {
-    return { patients, visits, bookings, payments, expenses, activity, closedDays, examList, consultationFee, categories };
+    return { patients, visits, bookings, payments, expenses, activity, closedDays, examList, consultationFee, categories, signatures };
   }
 
   function restoreData(data) {
@@ -329,6 +351,7 @@ export default function ClinicDataProvider({ children }) {
     setExamList(data.examList);
     setConsultationFee(data.consultationFee);
     setCategories(data.categories);
+    setSignatures(data.signatures || {});
   }
 
   function closeDay(counted) {
@@ -375,6 +398,9 @@ export default function ClinicDataProvider({ children }) {
     editExpense,
     deleteExpense,
     closeDay,
+    signatures,
+    saveSignature,
+    removeSignature,
   };
 
   return <ClinicDataContext.Provider value={value}>{children}</ClinicDataContext.Provider>;

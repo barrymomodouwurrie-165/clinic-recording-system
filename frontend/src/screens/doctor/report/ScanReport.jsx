@@ -22,22 +22,34 @@ const startingReferral = (report) => (report.referred ? report.referred : report
 
 const pronoun = (patient) => (patient.sex === "Male" ? "him" : "her");
 
-function Notice({ title, text }) {
+function Notice({ title, text, printTo }) {
   return (
     <div className="flex flex-col items-start gap-4 rounded-2xl border border-line-soft bg-white p-7">
       <h2 className="m-0 text-[24px] font-bold">{title}</h2>
       {text && <p className="m-0 text-[17px] text-muted">{text}</p>}
-      <Link
-        to="/doctor"
-        className="flex min-h-14 items-center rounded-xl bg-doctor px-6 text-lg font-bold text-white no-underline hover:bg-doctor-dark"
-      >
-        Back to My patients
-      </Link>
+      <div className="flex flex-wrap gap-3">
+        {printTo && (
+          <Link
+            to={printTo}
+            className="flex min-h-14 items-center rounded-xl bg-doctor px-6 text-lg font-bold text-white no-underline hover:bg-doctor-dark"
+          >
+            Print report
+          </Link>
+        )}
+        <Link
+          to="/doctor"
+          className={`flex min-h-14 items-center rounded-xl px-6 text-lg font-bold no-underline ${
+            printTo ? "border-2 border-line bg-white text-doctor hover:border-doctor" : "bg-doctor text-white hover:bg-doctor-dark"
+          }`}
+        >
+          Back to My patients
+        </Link>
+      </div>
     </div>
   );
 }
 
-function Finished({ name, sentToPay }) {
+function Finished({ name, sentToPay, printTo }) {
   return (
     <div role="status" className="flex flex-col items-start gap-4 rounded-2xl bg-doctor p-7 text-white">
       <div className="flex items-center gap-3">
@@ -49,9 +61,17 @@ function Finished({ name, sentToPay }) {
       <p className="m-0 text-[17px] text-[#d8e3f5]">
         {sentToPay ? `${name} is sent to reception to pay.` : `The report for ${name} is saved.`}
       </p>
-      <Link to="/doctor" className="flex min-h-14 items-center rounded-xl bg-white px-6 text-lg font-bold text-doctor no-underline">
-        Back to My patients
-      </Link>
+      <div className="flex flex-wrap gap-3">
+        <Link to={printTo} className="flex min-h-14 items-center rounded-xl bg-white px-6 text-lg font-bold text-doctor no-underline">
+          Print report
+        </Link>
+        <Link
+          to="/doctor"
+          className="flex min-h-14 items-center rounded-xl border-2 border-white/60 px-6 text-lg font-bold text-white no-underline hover:bg-white/10"
+        >
+          Back to My patients
+        </Link>
+      </div>
     </div>
   );
 }
@@ -182,7 +202,7 @@ function ReportForm({ patient, visit, today, onSave, onExamsChange, onFinish }) 
       </div>
       {triedToFinish && problems && (
         <div role="alert" className="text-[17px] font-semibold text-owed">
-          {noExam ? "Choose the exam first." : "Write the conclusion for every exam before finishing."}
+          {noExam ? "Choose the exam first." : "Write the impression for every exam before finishing."}
         </div>
       )}
     </>
@@ -205,13 +225,19 @@ export default function ScanReport() {
   if (!patient) {
     content = <Notice title="Patient not found" />;
   } else if (finished) {
-    content = <Finished name={patient.name} sentToPay={finished.sentToPay} />;
+    content = <Finished name={patient.name} sentToPay={finished.sentToPay} printTo={`/patients/${patient.id}/report/print`} />;
   } else if (!visit) {
     content = <Notice title="No visit today" text={`${patient.name} has not been checked in today.`} />;
   } else if (visit.stage === "waiting") {
     content = <Notice title={`${patient.name} is still waiting`} text={`Call ${pronoun(patient)} in from My patients first.`} />;
   } else if (visit.reportDone) {
-    content = <Notice title="Report already finished" text={`Today's report for ${patient.name} is saved.`} />;
+    content = (
+      <Notice
+        title="Report already finished"
+        text={`Today's report for ${patient.name} is saved.`}
+        printTo={visit.report ? `/patients/${patient.id}/report/print` : ""}
+      />
+    );
   } else {
     content = (
       <ReportForm
