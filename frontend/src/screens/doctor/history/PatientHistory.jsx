@@ -4,24 +4,21 @@ import NotesCard from "./NotesCard";
 import PregnancyDetails from "./PregnancyDetails";
 import VitalsCard from "./VitalsCard";
 import Timeline from "../../reception/profile/Timeline";
-import { useSession } from "../../../store/session";
 import { useClinicData } from "../../../store/clinicData";
 
 const hereToday = ["waiting", "doctor", "pay", "done"];
 
 export default function PatientHistory() {
   const { id } = useParams();
-  const { user } = useSession();
   const { patients, board, updatePatient, today } = useClinicData();
   const patient = patients.find((p) => p.id === Number(id));
-  const isDoctor = user.role === "doctor";
 
   if (!patient) {
     return (
-      <AppLayout active={isDoctor ? "home" : "patients"}>
+      <AppLayout active="home">
         <div className="flex flex-col items-start gap-3">
           <h1 className="m-0 text-[32px] font-bold">Patient not found</h1>
-          <Link to={isDoctor ? "/doctor" : "/patients"} className="text-lg font-semibold text-teal">
+          <Link to="/doctor" className="text-lg font-semibold text-teal">
             Back
           </Link>
         </div>
@@ -34,14 +31,11 @@ export default function PatientHistory() {
   const facts = [patient.sex, patient.age !== "" && patient.age != null ? `${patient.age} years` : "", patient.phone].filter(Boolean);
 
   return (
-    <AppLayout active={isDoctor ? "home" : "patients"}>
+    <AppLayout active="home">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Link
-            to={isDoctor ? "/doctor" : `/patients/${patient.id}`}
-            className="text-base font-semibold text-doctor"
-          >
-            {isDoctor ? "‹ Back to My patients" : "‹ Back to profile"}
+          <Link to="/doctor" className="text-base font-semibold text-doctor">
+            ‹ Back to My patients
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <h1 className="m-0 text-[32px] font-bold">{patient.name}</h1>
@@ -52,7 +46,7 @@ export default function PatientHistory() {
           <div className="mt-1 text-base text-muted">{facts.join(" · ")}</div>
         </div>
 
-        {isDoctor && visitToday && (
+        {visitToday && (
           <Link
             to={`/patients/${patient.id}/report`}
             className="flex min-h-14 items-center rounded-xl bg-doctor px-7 text-lg font-bold text-white no-underline hover:bg-doctor-dark"
@@ -65,7 +59,7 @@ export default function PatientHistory() {
       <NotesCard
         key={`notes-${patient.notes}`}
         notes={patient.notes}
-        canEdit={isDoctor}
+        canEdit
         onSave={(notes) => updatePatient({ ...patient, notes })}
       />
 
@@ -77,7 +71,7 @@ export default function PatientHistory() {
             pregnancy={patient.pregnancy}
             sex={patient.sex}
             today={today}
-            canEdit={isDoctor}
+            canEdit
             onSave={(pregnancy) => updatePatient({ ...patient, pregnancy })}
           />
         </div>

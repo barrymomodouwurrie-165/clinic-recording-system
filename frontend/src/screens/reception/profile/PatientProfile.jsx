@@ -5,13 +5,13 @@ import { useClinicData } from "../../../store/clinicData";
 
 export default function PatientProfile() {
   const { id } = useParams();
-  const { patients, updatePatient, today } = useClinicData();
+  const { patients, updatePatient } = useClinicData();
   const patient = patients.find((p) => p.id === Number(id));
 
   return (
     <AppLayout active="patients">
       {patient ? (
-        <ProfileContent key={patient.id} patient={patient} today={today} onSave={updatePatient} />
+        <ProfileContent key={patient.id} patient={patient} onSave={updatePatient} />
       ) : (
         <div className="flex flex-col items-start gap-3">
           <h1 className="m-0 text-[32px] font-bold">Patient not found</h1>

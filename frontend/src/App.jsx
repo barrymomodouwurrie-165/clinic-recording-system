@@ -43,7 +43,7 @@ function App() {
             <Route path="/patients/new" element={only(frontDesk, <NewPatient />)} />
             <Route path="/patients/:id/report" element={only(["doctor"], <ScanReport />)} />
             <Route path="/patients/:id/report/print" element={only(["doctor"], <PrintReport />)} />
-            <Route path="/patients/:id/history" element={only(clinicStaff, <PatientHistory />)} />
+            <Route path="/patients/:id/history" element={only(["doctor"], <PatientHistory />)} />
             <Route path="/patients/:id" element={only(frontDesk, <PatientProfile />)} />
             <Route path="/payment/:id" element={only(frontDesk, <TakePayment />)} />
             <Route path="/money-today" element={only(frontDesk, <MoneyToday />)} />

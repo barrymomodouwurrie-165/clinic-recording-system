@@ -1,13 +1,11 @@
 import { useState } from "react";
 import ProfileHeader from "./ProfileHeader";
-import NotesAlert from "./NotesAlert";
 import DetailsCard from "./DetailsCard";
 import EditDetailsForm from "./EditDetailsForm";
 import BalanceCard from "./BalanceCard";
-import PregnancyCard from "./PregnancyCard";
 import Timeline from "./Timeline";
 
-export default function ProfileContent({ patient, today, onSave }) {
+export default function ProfileContent({ patient, onSave }) {
   const [editing, setEditing] = useState(false);
 
   function saveDetails(updated) {
@@ -19,8 +17,6 @@ export default function ProfileContent({ patient, today, onSave }) {
     <>
       <ProfileHeader patient={patient} />
 
-      {patient.notes && <NotesAlert notes={patient.notes} />}
-
       <div className="flex flex-wrap items-start gap-5">
         <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-5">
           {editing ? (
@@ -29,10 +25,9 @@ export default function ProfileContent({ patient, today, onSave }) {
             <DetailsCard patient={patient} onEdit={() => setEditing(true)} />
           )}
           <BalanceCard patientId={patient.id} balance={patient.balance} />
-          {patient.pregnancy && <PregnancyCard pregnancy={patient.pregnancy} today={today} />}
         </div>
         <div className="min-w-0 flex-[2_1_400px]">
-          <Timeline items={patient.timeline} />
+          <Timeline items={patient.timeline.filter((t) => t.type !== "report")} title="Visits and payments" />
         </div>
       </div>
     </>

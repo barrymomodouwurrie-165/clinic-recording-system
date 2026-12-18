@@ -22,12 +22,6 @@ export default function ProfileHeader({ patient }) {
         >
           Book appointment
         </Link>
-        <Link
-          to={`/patients/${patient.id}/history`}
-          className="flex min-h-13 items-center rounded-xl border-2 border-doctor bg-white px-6 text-[17px] font-bold text-doctor no-underline hover:bg-doctor-soft"
-        >
-          Doctor view
-        </Link>
       </div>
     </header>
   );

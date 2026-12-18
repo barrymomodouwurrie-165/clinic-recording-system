@@ -9,7 +9,7 @@ const types = {
   payment: { label: "Payment", dot: "bg-amber", chip: "bg-amber-soft text-amber-dark" },
 };
 
-export default function Timeline({ items, title = "Visits, reports and payments" }) {
+export default function Timeline({ items, title }) {
   const [showAll, setShowAll] = useState(false);
   const hasMore = items.length > RECENT_COUNT;
   const shown = showAll ? items : items.slice(0, RECENT_COUNT);
