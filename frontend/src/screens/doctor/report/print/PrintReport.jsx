@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import ReportPage from "./ReportPage";
+import ExamReport from "./ExamReport";
 import SignaturePad from "./SignaturePad";
 import { useClinicData } from "../../../../store/clinicData";
 import { useSession } from "../../../../store/session";
@@ -102,7 +102,7 @@ export default function PrintReport() {
 
       <div className="flex flex-col gap-6 overflow-x-auto px-4 py-6 print:block print:p-0">
         {visit.exams.map((exam) => (
-          <ReportPage key={exam} header={header} exam={exam} report={report.exams?.[exam] || {}} signature={signature} />
+          <ExamReport key={exam} header={header} exam={exam} report={report.exams?.[exam] || {}} signature={signature} />
         ))}
       </div>
     </div>

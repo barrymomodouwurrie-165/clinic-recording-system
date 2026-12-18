@@ -1,6 +1,5 @@
 import logo from "../../../../assets/report-logo.png";
 import photo from "../../../../assets/report-photo.jpg";
-import { linesOf } from "./reportPrint";
 
 const GREEN = "#00B050";
 const TEAL = "#3DCBBA";
@@ -29,12 +28,30 @@ function Detail({ label, value, strong }) {
   );
 }
 
-export default function ReportPage({ header, exam, report, signature }) {
-  const impression = linesOf(report.conclusion);
+export function ReportBlock({ block }) {
+  if (block.kind === "heading") {
+    return <h2 className={`m-0 pb-[10px] text-[18.7px] font-bold ${block.first ? "" : "pt-[28px]"}`}>{block.text}</h2>;
+  }
+  if (block.kind === "subheading") {
+    return <h2 className={`m-0 pb-[8px] text-[16px] font-bold ${block.first ? "" : "pt-[28px]"}`}>{block.text}</h2>;
+  }
+  if (block.kind === "item") {
+    return (
+      <ol start={block.number} className={`m-0 pl-[170px] font-bold ${block.number ? "list-decimal" : "list-none"}`}>
+        <li>{block.text}</li>
+      </ol>
+    );
+  }
+  if (block.kind === "advice") {
+    return <p className={`m-0 font-bold ${block.first ? "" : "pt-[36px]"}`}>{block.text}</p>;
+  }
+  return <div>{block.text}</div>;
+}
 
+export default function ReportPage({ header, exam, signature, pageNumber, pageCount, slotRef, children }) {
   return (
     <article
-      className="report-page relative mx-auto flex h-[11in] w-[8.5in] flex-col overflow-hidden bg-white text-black shadow-lg print:shadow-none"
+      className="report-page relative mx-auto flex h-[11in] w-[8.5in] shrink-0 flex-col overflow-hidden bg-white text-black shadow-lg print:shadow-none"
       style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
     >
       <header className="flex items-start justify-between px-[48px] pt-[18px]">
@@ -100,28 +117,12 @@ export default function ReportPage({ header, exam, report, signature }) {
         REPORT ON ULTRA SOUND SCAN
       </div>
 
-      <section className="relative flex flex-1 flex-col px-[96px] pt-[28px] text-[16px] leading-[1.35]" style={body}>
-        <h2 className="m-0 mb-[10px] text-[18.7px] font-bold">
-          FINDINGS:
-        </h2>
-        <div className="whitespace-pre-line">{report.findings}</div>
+      <section className="relative flex min-h-0 flex-1 flex-col px-[96px] pt-[28px] text-[16px] leading-[1.35]" style={body}>
+        <div ref={slotRef} className="flex min-h-0 flex-1 flex-col overflow-hidden whitespace-pre-wrap">
+          {children}
+        </div>
 
-        <h2 className="m-0 mt-[28px] mb-[8px] text-[16px] font-bold">
-          IMPRESSION: Ultrasound findings are suggestive of:
-        </h2>
-        {impression.length > 0 && (
-          <ol className="m-0 list-decimal pl-[170px] font-bold">
-            {impression.map((line, i) => (
-              <li key={i}>{line}</li>
-            ))}
-          </ol>
-        )}
-
-        <p className="m-0 mt-[36px] font-bold">
-          Recommendations: {report.advice}
-        </p>
-
-        <div className="mt-auto mb-[110px] flex items-end justify-end gap-2 pr-[10px] text-[21px] font-bold italic" style={serif}>
+        <div className="mt-[16px] mb-[70px] flex items-end justify-end gap-2 pr-[10px] text-[21px] font-bold italic" style={serif}>
           <span>Sonologist:</span>
           {signature ? (
             <img src={signature} alt="Sonologist's signature" className="mb-[-10px] h-[60px] max-w-[220px] object-contain" />
@@ -133,7 +134,10 @@ export default function ReportPage({ header, exam, report, signature }) {
 
       <ColourBar className="mx-[24px]" />
       <div className="flex justify-end px-[40px] pt-[8px] pb-[22px] text-[14px] tracking-[0.2em]" style={{ ...gothic, color: "#8496B0" }}>
-        Page <span className="ml-2 tracking-normal text-[#323E4F]">1 | 1</span>
+        Page{" "}
+        <span className="ml-2 tracking-normal text-[#323E4F]">
+          {pageNumber} | {pageCount}
+        </span>
       </div>
     </article>
   );
