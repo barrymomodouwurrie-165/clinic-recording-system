@@ -56,6 +56,7 @@ export default function PrintReport() {
     id: `MRID: ${dayNumberId(today, visits.indexOf(visit) + 1)}`,
     address: patient.area ? `-${patient.area}, The Gambia` : "-The Gambia",
     ageGender: ageGender(patient),
+    medicalId: patient.clinicNo || "",
     referredBy: referred ? report.about?.referredBy?.trim() || "" : "",
     reportDate: reportDate(today, visit.reportTime),
   };

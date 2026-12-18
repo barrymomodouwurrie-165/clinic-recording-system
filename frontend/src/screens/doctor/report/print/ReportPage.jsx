@@ -87,8 +87,10 @@ export default function ReportPage({ header, exam, report, signature }) {
           <div>{header.address}</div>
           <div className="mt-[14px] grid grid-cols-2 gap-x-6 gap-y-[2px] border-t-2 border-black pt-[4px]">
             <Detail label="Age/Gender" value={header.ageGender} />
-            <Detail label="Procedure" value={exam.toUpperCase()} strong />
+            <Detail label="Medical ID" value={header.medicalId} />
             <Detail label="Referred By" value={header.referredBy} />
+            <Detail label="Procedure" value={exam.toUpperCase()} strong />
+            <div />
             <Detail label="Report Date" value={header.reportDate} />
           </div>
         </div>
