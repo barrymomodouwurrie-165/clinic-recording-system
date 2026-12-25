@@ -7,3 +7,4 @@ db.sqlite3-journal
 backend/staticfiles/
 backend/static/*
 !backend/static/.gitkeep
+.node/

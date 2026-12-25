@@ -83,3 +83,23 @@ cd backend
 ```
 
 Some tests load pages, so with `VITE_DEV` set to `false` run `npm run build:django` first.
+
+## Deploy on Render
+
+`render.yaml` in the project folder describes one web service and one PostgreSQL database, both on the free plan and for a trial with made-up data only. `build.sh` builds the pages, collects static files, runs migrations and creates the roles.
+
+1. Push the `django-backend` branch to GitHub.
+2. In Render choose New, then Blueprint, connect the repository and choose the `django-backend` branch.
+3. Check the list shows `imi-clinic` and `imi-clinic-db`, then apply it.
+4. When the service is live, create the first Admin from your own computer. Copy the External Database URL from the database page in Render, then in PowerShell:
+
+```
+cd backend
+$env:DATABASE_URL = Read-Host "Paste the External Database URL"
+.venv\Scripts\python manage.py add_staff admin
+Remove-Item Env:DATABASE_URL
+```
+
+The last line matters: without it, that terminal keeps using the online database. Never commit or share the database URL.
+
+Every push to `django-backend` deploys again. Free databases expire after 30 days, so use paid plans for real patients.
