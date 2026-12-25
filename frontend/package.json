@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:django": "vite --mode django",
     "build": "vite build",
+    "build:django": "vite build --mode django",
     "lint": "eslint .",
     "preview": "vite preview"
   },
