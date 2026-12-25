@@ -60,20 +60,23 @@ function IconField({ id, label, icon, type = "text", value, onChange, autoComple
 
 export default function SignIn() {
   const navigate = useNavigate();
-  const { user, findAccount, signIn } = useSession();
+  const { user, signIn } = useSession();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [keepSignedIn, setKeepSignedIn] = useState(true);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    const account = findAccount(username, password);
-    if (!account) {
-      setError("Wrong username or password. Please try again.");
-      return;
+    if (busy) return;
+    setBusy(true);
+    try {
+      navigate(await signIn(username, password, keepSignedIn));
+    } catch (problem) {
+      setError(problem.message);
+      setBusy(false);
     }
-    navigate(signIn(account, keepSignedIn));
   }
 
   if (user) return <Navigate to={user.home} replace />;

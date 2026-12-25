@@ -13,12 +13,20 @@ const publicDetails = (a) => ({ name: a.name, username: a.username, role: roles[
 function PasswordReset({ account, onSave, onCancel }) {
   const [password, setPassword] = useState("");
   const [tried, setTried] = useState(false);
-  const error = tried && password.length < MIN_PASSWORD ? `Use at least ${MIN_PASSWORD} characters.` : "";
+  const [problem, setProblem] = useState("");
+  const [busy, setBusy] = useState(false);
+  const error = tried && password.length < MIN_PASSWORD ? `Use at least ${MIN_PASSWORD} characters.` : problem;
 
-  function save() {
+  async function save() {
     setTried(true);
-    if (password.length < MIN_PASSWORD) return;
-    onSave(password);
+    if (busy || password.length < MIN_PASSWORD) return;
+    setBusy(true);
+    try {
+      await onSave(password);
+    } catch (e) {
+      setProblem(e.message);
+      setBusy(false);
+    }
   }
 
   return (
@@ -52,22 +60,22 @@ export default function StaffTab() {
   const [resetting, setResetting] = useState(null);
   const [message, setMessage] = useState("");
 
-  function save(details) {
+  async function save(details) {
     if (editing === "new") {
-      addAccount(details);
+      await addAccount(details);
       logActivity("Added a staff account", null, publicDetails(details));
       setMessage(`${details.name} can now sign in as "${details.username}".`);
     } else {
       const before = accounts.find((a) => a.id === editing);
-      updateAccount(editing, details);
+      await updateAccount(editing, details);
       logActivity("Changed staff details", publicDetails(before), publicDetails({ ...before, ...details }));
       setMessage(`Changes saved for ${details.name}.`);
     }
     setEditing(null);
   }
 
-  function savePassword(account, password) {
-    updateAccount(account.id, { password });
+  async function savePassword(account, password) {
+    await updateAccount(account.id, { password });
     logActivity("Reset a password", { name: account.name }, null);
     setMessage(`New password saved for ${account.name}.`);
     setResetting(null);

@@ -5,9 +5,21 @@ import sys
 from django.conf import settings
 from django.test import SimpleTestCase, TestCase
 
+from accounts.models import User
+from accounts.roles import set_role, setup_roles
+
 
 class AppPageTests(TestCase):
+    def test_visitors_are_sent_to_sign_in(self):
+        for address in ["/reception", "/patients/1", "/settings"]:
+            self.assertRedirects(self.client.get(address), "/sign-in")
+        self.assertContains(self.client.get("/"), '<div id="root"></div>')
+
     def test_every_page_address_opens_the_app(self):
+        setup_roles()
+        user = User.objects.create_user("amie", password="made-up-pass")
+        set_role(user, "reception")
+        self.client.force_login(user)
         for address in ["/", "/sign-in", "/reception", "/patients/1/report/print", "/settings"]:
             response = self.client.get(address)
             self.assertEqual(response.status_code, 200, address)

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Icon from "../Icon";
 import ClinicLogo from "../ClinicLogo";
@@ -9,9 +10,15 @@ export default function Sidebar({ role, active, user, badges = {} }) {
   const { signOut } = useSession();
   const navigate = useNavigate();
 
-  function handleSignOut() {
-    signOut();
-    navigate("/sign-in");
+  const [error, setError] = useState("");
+
+  async function handleSignOut() {
+    try {
+      await signOut();
+      navigate("/sign-in");
+    } catch {
+      setError("You are still signed in. Check the internet and try again.");
+    }
   }
 
   return (
@@ -63,6 +70,11 @@ export default function Sidebar({ role, active, user, badges = {} }) {
           <span className="size-2.25 shrink-0 rounded-full bg-[#4ade80]" />
           Everything is saved
         </div>
+        {error && (
+          <div role="alert" className="rounded-xl bg-owed-soft px-3 py-2 text-sm font-semibold text-owed">
+            {error}
+          </div>
+        )}
         <button
           type="button"
           onClick={handleSignOut}

@@ -18,6 +18,8 @@ export default function StaffForm({ account, accounts, isSelf, onSave, onCancel 
     password: "",
   });
   const [tried, setTried] = useState(false);
+  const [problem, setProblem] = useState("");
+  const [busy, setBusy] = useState(false);
   const set = (field) => (value) => setForm({ ...form, [field]: value });
 
   const username = form.username.trim().toLowerCase();
@@ -37,16 +39,22 @@ export default function StaffForm({ account, accounts, isSelf, onSave, onCancel 
   };
   const shown = (field) => (tried ? errors[field] : "");
 
-  function save() {
+  async function save() {
     setTried(true);
-    if (Object.values(errors).some(Boolean)) return;
+    if (busy || Object.values(errors).some(Boolean)) return;
     const details = {
       name: form.name.trim(),
       username,
       role: form.role,
       phone: form.phone ? `+220 ${form.phone}` : "",
     };
-    onSave(account ? details : { ...details, password: form.password });
+    setBusy(true);
+    try {
+      await onSave(account ? details : { ...details, password: form.password });
+    } catch (e) {
+      setProblem(e.message);
+      setBusy(false);
+    }
   }
 
   const roleTitle = roleNames.find((r) => r.id === form.role)?.title || "";
@@ -89,6 +97,11 @@ export default function StaffForm({ account, accounts, isSelf, onSave, onCancel 
           onChange={set("password")}
           error={shown("password")}
         />
+      )}
+      {problem && (
+        <div role="alert" className="rounded-xl bg-owed-soft px-4 py-3 text-base font-semibold text-owed">
+          {problem}
+        </div>
       )}
       <div className="flex flex-wrap gap-3">
         <button type="button" onClick={save} className={`${mainButton} flex-[1_1_160px]`}>

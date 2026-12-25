@@ -19,12 +19,6 @@ function weekdayAhead(count) {
   return formatDate(date);
 }
 
-export const staffAccounts = [
-  { id: 1, username: "amie", name: "Amie", role: "reception", phone: "+220 7001234", password: "" },
-  { id: 2, username: "dr", name: "Dr.", role: "doctor", phone: "+220 9901234", password: "" },
-  { id: 3, username: "barrydevhub", name: "BarryDevHub", role: "admin", phone: "", password: "" },
-];
-
 export const todayPatients = [
   { id: 1, name: "Ndey Faal", time: "2:30pm", exam: "ABD Pelvic Scan", exams: ["ABD Pelvic Scan"], stage: "coming" },
   { id: 2, name: "Sainabou Drammeh", time: "3:00pm", exam: "Trans Vaginal Scan (TVS)", exams: ["Trans Vaginal Scan (TVS)"], stage: "coming" },
